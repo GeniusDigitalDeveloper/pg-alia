@@ -98,17 +98,22 @@ const Word: React.FC<{ word: string; italic: boolean; delay: number }> = ({ word
   );
 };
 
-// Sari kata ucapan dalam pil kaca silver (gaya iOS, overlay 50%) di tengah bawah.
-// Gaya tetap: Poppins SemiBold, teks kuning #FFD60A, perkataan Inggeris italic
-// (tulis sebagai *actually*), teks Arab automatik guna Traditional Arabic tanpa bold/italic.
+// Sari kata ucapan gaya tetap pg-alia: Poppins Bold putih, outline hitam tebal, tanpa latar.
+// Penanda dalam teks: ==frasa== sorot kuning, *perkataan* Inggeris italic, Arab dikesan automatik.
 const isArabic = (t: string) => /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(t);
 
-const SubtitleText: React.FC<{ text: string }> = ({ text }) => {
-  // Pecah kepada token: *frasa Inggeris*, kumpulan perkataan Arab, atau teks biasa.
-  const parts = text.split(/(\*[^*]+\*)/g).filter(Boolean);
+export const SubtitleText: React.FC<{ text: string }> = ({ text }) => {
+  const parts = text.split(/(==[^=]+==|\*[^*]+\*)/g).filter(Boolean);
   return (
     <>
       {parts.map((part, i) => {
+        if (/^==[^=]+==$/.test(part)) {
+          return (
+            <span key={i} style={{ color: subtitle.highlight }}>
+              <SubtitleText text={part.slice(2, -2)} />
+            </span>
+          );
+        }
         if (/^\*[^*]+\*$/.test(part)) {
           return (
             <span key={i} style={{ fontStyle: "italic" }}>
@@ -124,6 +129,7 @@ const SubtitleText: React.FC<{ text: string }> = ({ text }) => {
                 fontFamily: subtitle.arabic.family,
                 fontWeight: subtitle.arabic.weight,
                 fontStyle: "normal",
+                letterSpacing: 0,
                 direction: "rtl",
                 unicodeBidi: "isolate",
                 fontSize: "1.15em",
@@ -140,42 +146,39 @@ const SubtitleText: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
+// Gaya teks subtitle (boleh guna semula dalam komposisi lain).
+export const subtitleStyle: React.CSSProperties = {
+  fontFamily: subtitle.family,
+  fontWeight: subtitle.weight,
+  fontSize: subtitle.size,
+  color: subtitle.color,
+  letterSpacing: subtitle.letterSpacing,
+  lineHeight: subtitle.lineHeight,
+  textAlign: "center",
+  WebkitTextStroke: `${subtitle.stroke}px ${subtitle.strokeColor}`,
+  paintOrder: "stroke fill",
+  textShadow: "0 3px 0 rgba(0,0,0,0.25)",
+  maxWidth: subtitle.maxWidth,
+};
+
 export const CaptionPill: React.FC<{ text: string; since: number; hide: number }> = ({ text, since, hide }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const pop = spring({ frame: frame - since, fps, config: { damping: 13, stiffness: 200 } });
+  const pop = spring({ frame: frame - since, fps, config: { damping: 14, stiffness: 220 } });
   return (
     <div
       style={{
         position: "absolute",
         left: 0,
         right: 0,
-        top: 1408,
+        top: subtitle.top,
         display: "flex",
         justifyContent: "center",
         opacity: Math.min(pop, 1 - hide),
-        transform: `scale(${interpolate(pop, [0, 1], [0.85, 1])})`,
+        transform: `scale(${interpolate(pop, [0, 1], [0.9, 1])})`,
       }}
     >
-      <div
-        style={{
-          background: subtitle.glass.background,
-          backdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
-          WebkitBackdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
-          border: subtitle.glass.border,
-          color: subtitle.color,
-          textShadow: subtitle.textShadow,
-          fontFamily: subtitle.family,
-          fontWeight: subtitle.weight,
-          fontSize: 40,
-          padding: "16px 40px",
-          borderRadius: 999,
-          maxWidth: 900,
-          textAlign: "center",
-          lineHeight: 1.3,
-          boxShadow: `${subtitle.glass.highlight}, ${subtitle.glass.shadow}`,
-        }}
-      >
+      <div style={subtitleStyle}>
         <SubtitleText text={text} />
       </div>
     </div>

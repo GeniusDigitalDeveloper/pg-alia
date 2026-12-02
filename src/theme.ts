@@ -24,27 +24,33 @@ export const fonts = {
   sans: '"Poppins", "Helvetica Neue", Arial, sans-serif',
 };
 
-// Gaya subtitle ucapan tetap (ikut IbnuYazidProject, skill video-subtitle-style):
-// Poppins SemiBold 600, teks KUNING #FFD60A (iOS system yellow), Inggeris italic (*perkataan*),
-// Arab = Traditional Arabic (regular, tanpa bold/italic), Amiri sebagai fallback.
-// Latar: kaca silver gaya iOS, overlay ~50% dengan blur.
+// Gaya subtitle ucapan tetap pg-alia (ikut video rujukan "Salin skill", Dis 2026):
+// Poppins Bold 700, PUTIH, outline hitam tebal, huruf rapat, tengah, ~75% tinggi skrin, tanpa latar.
+// ==frasa== = sorot kuning. *perkataan* = Inggeris italic. Arab = Traditional Arabic (regular).
 export const subtitle = {
   family: '"Poppins", "Helvetica Neue", Arial, sans-serif',
-  weight: 600,
-  color: "#FFD60A",
-  strokeColor: "#0B1020",
-  stroke: 5,
-  // Kaca silver iOS (overlay 50%)
-  glass: {
-    background: "rgba(199, 199, 204, 0.5)",
-    blur: 24,
-    border: "1px solid rgba(255, 255, 255, 0.55)",
-    highlight: "inset 0 1px 0 rgba(255, 255, 255, 0.6)",
-    shadow: "0 10px 30px rgba(0, 0, 0, 0.18)",
-  },
-  // Bayang gelap nipis supaya kuning jelas di atas kaca silver
-  textShadow: "0 1px 2px rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.7)",
+  weight: 700,
+  color: "#FFFFFF",
+  highlight: "#FFCE45",
+  strokeColor: "#111111",
+  stroke: 10,
+  size: 62,
+  letterSpacing: -1.5,
+  lineHeight: 1.15,
+  top: 1380,
+  maxWidth: 940,
   arabic: { family: '"Traditional Arabic", "Amiri", serif', weight: 400 },
+};
+
+// Gaya tajuk hook (video rujukan): Poppins ExtraBold huruf besar, baris 1 putih, baris 2 kuning, outline hitam.
+export const hookTitle = {
+  weight: 800,
+  size: 64,
+  white: "#FFFFFF",
+  yellow: "#FFCE45",
+  strokeColor: "#111111",
+  stroke: 9,
+  letterSpacing: -1,
 };
 
 export const VIDEO = {
