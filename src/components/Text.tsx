@@ -98,8 +98,8 @@ const Word: React.FC<{ word: string; italic: boolean; delay: number }> = ({ word
   );
 };
 
-// Sari kata ucapan dalam pil gelap di tengah bawah.
-// Gaya tetap (IbnuYazidProject): Poppins SemiBold, #38BDF8, perkataan Inggeris italic
+// Sari kata ucapan dalam pil kaca silver (gaya iOS, overlay 50%) di tengah bawah.
+// Gaya tetap: Poppins SemiBold, teks kuning #FFD60A, perkataan Inggeris italic
 // (tulis sebagai *actually*), teks Arab automatik guna Traditional Arabic tanpa bold/italic.
 const isArabic = (t: string) => /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(t);
 
@@ -159,8 +159,12 @@ export const CaptionPill: React.FC<{ text: string; since: number; hide: number }
     >
       <div
         style={{
-          background: subtitle.strokeColor,
+          background: subtitle.glass.background,
+          backdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
+          WebkitBackdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
+          border: subtitle.glass.border,
           color: subtitle.color,
+          textShadow: subtitle.textShadow,
           fontFamily: subtitle.family,
           fontWeight: subtitle.weight,
           fontSize: 40,
@@ -169,7 +173,7 @@ export const CaptionPill: React.FC<{ text: string; since: number; hide: number }
           maxWidth: 900,
           textAlign: "center",
           lineHeight: 1.3,
-          boxShadow: "0 8px 18px rgba(0,0,0,0.18)",
+          boxShadow: `${subtitle.glass.highlight}, ${subtitle.glass.shadow}`,
         }}
       >
         <SubtitleText text={text} />

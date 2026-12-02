@@ -28,7 +28,20 @@ export const Subtitle: React.FC<{words: Word[]; perLine?: number}> = ({words, pe
   if (!ws.length || t > ws[ws.length - 1].end) return null;
   return (
     <AbsoluteFill style={{justifyContent: "flex-end", alignItems: "center", paddingBottom: subtitle.bottom}}>
-      <div style={{textAlign: "center", padding: "0 60px", lineHeight: 1.25}}>
+      <div
+        style={{
+          textAlign: "center",
+          lineHeight: 1.25,
+          margin: "0 60px",
+          padding: "14px 36px",
+          background: subtitle.glass.background,
+          backdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
+          WebkitBackdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
+          border: subtitle.glass.border,
+          borderRadius: subtitle.glass.radius,
+          textShadow: subtitle.textShadow,
+        }}
+      >
         {line.map((w, i) => {
           const ar = w.ar || isArabic(w.text);
           return (
@@ -41,8 +54,6 @@ export const Subtitle: React.FC<{words: Word[]; perLine?: number}> = ({words, pe
               direction: ar ? "rtl" : "ltr",
               fontSize: ar ? subtitle.arabic.size : subtitle.size,
               color: subtitle.color,
-              WebkitTextStroke: `${subtitle.stroke}px ${subtitle.strokeColor}`,
-              paintOrder: "stroke fill",
               marginRight: 16,
             }}
           >

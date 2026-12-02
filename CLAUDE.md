@@ -20,7 +20,7 @@ Also included: Anthropic cloud skills (`docs`, `docx`, `pdf`, `pptx`, `xlsx`, `g
 Every NEW repo must get these skills: run `.claude/scripts/sync-skills.sh <new-repo-path>` right after creating/cloning it (it only adds missing skills, never overwrites) and commit the result. For an existing repo with a different skill set, run it again to top up.
 
 ## Gaya subtitle tetap (semua video)
-Setiap video yang ada suara user bercakap (Hyperframes, Remotion, infografik, ffmpeg, apa-apa): subtitle ucapan = **Poppins SemiBold (600)**, warna **biru air cerah `#38BDF8`**, **perkataan Inggeris (contoh *actually*) dalam italic**, dan **teks Bahasa Arab dalam font Traditional Arabic (regular, tanpa bold/italic, warna sama `#38BDF8`)**. Ini hanya untuk subtitle ucapan, bukan font infografik. Butiran: skill `video-subtitle-style`, komponen `templates/video/remotion/Subtitle.tsx`.
+Setiap video yang ada suara user bercakap (Hyperframes, Remotion, infografik, ffmpeg, apa-apa): subtitle ucapan = **Poppins SemiBold (600)**, warna teks **kuning `#FFD60A`** atas latar **kaca silver gaya iOS (overlay 50%, blur)**, **perkataan Inggeris (contoh *actually*) dalam italic**, dan **teks Bahasa Arab dalam font Traditional Arabic (regular, tanpa bold/italic, warna sama `#FFD60A`)**. Ini hanya untuk subtitle ucapan, bukan font infografik. Butiran: skill `video-subtitle-style`, komponen `templates/video/remotion/Subtitle.tsx`.
 
 Skill tambahan dari repo lain: `customer-persona`, `humanizer`, `motion-pro`, `template-mcp`, `video-ai` (Video-Claude / pekayapahang) dan `video-infografik` (Video-Infografik).
 
@@ -42,7 +42,7 @@ Terpakai untuk HyperFrames, Remotion dan FFmpeg, dalam semua repo.
 ## Keutamaan gaya subtitle ucapan (pg-alia)
 
 Untuk **subtitle/kapsyen ucapan**, peraturan IbnuYazidProject di atas **mengatasi** blok "Gaya teks
-video (tetap)": Poppins **SemiBold (600)**, `#38BDF8`, perkataan Inggeris italic, Arab dalam
+video (tetap)": Poppins **SemiBold (600)**, teks kuning `#FFD60A` atas kaca silver iOS 50%, perkataan Inggeris italic, Arab dalam
 Traditional Arabic. Blok "Gaya teks video" (Poppins Bold `#4FC3F7`) kekal untuk teks video lain
 (tajuk, teks bergerak) selain subtitle ucapan. Skill `video-subtitle-style` ialah rujukan tetap.
 
