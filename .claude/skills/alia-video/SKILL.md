@@ -10,7 +10,7 @@ Bila mesej ustaz ada **`ALIA-VIDEO`**, guna aliran ini untuk sebarang video.
 ## 1. Kenal pasti jenis video, pilih skill
 | Permintaan | Skill utama |
 |---|---|
-| Infografik cerita/bandingan dua watak (kewangan, emas, simpanan, pilihan A vs B) | `video-infografik-cerita-2d` |
+| Infografik cerita/bandingan dua watak atau pilihan A vs B (apa-apa topik) | `video-infografik-cerita-2d` |
 | Infografik awareness gaya kolaj kertas (hukum, hibah, faraid) | `video-infografik` |
 | Motion graphic gaya @brandlogistics | `video-ai` |
 | Kinetic text, glass UI, timeline, portfolio | `motion-pro` |

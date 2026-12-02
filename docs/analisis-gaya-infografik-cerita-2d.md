@@ -1,42 +1,48 @@
-# Analisis gaya: infografik cerita 2D bandingan (video rujukan ustaz, Dis 2026)
+# Teknik edit video: infografik cerita 2D bandingan
 
-Sumber: video "Salin skill" (Google Drive ustaz), 9:16, 576x1024, 30 fps, 84 saat.
-Topik rujukan: dua watak bertudung (Mira dan Aina) simpan emas 50 g dengan cara berbeza, pajak di Ar-Rahnu,
-dan bandingkan upah serta tempoh tebus. Penutup: produk emas + CTA komen.
+Sumber: video rujukan ustaz (9:16, 30 fps, ~84 s). Dokumen ini simpan **teknik edit sahaja**,
+bukan isi atau topik video rujukan. Isi setiap video ustaz datang dari skrip ustaz sendiri.
 
-## Struktur cerita (8 lapis)
-1. **Hook** (0–3 s): tajuk 2 baris huruf besar atas bilik, baris 1 putih, baris 2 kuning. Dua watak berdiri sebelah-menyebelah dengan prop.
-2. **Kenalkan perbezaan**: skrin belah dua (kiri pink `#F9DDE3`, kanan hijau pudar `#DCEFE3`), label bawah setiap watak (merah kiri, hijau kanan).
-3. **Masalah**: babak malam (biru gelap `#2E3460`), kad notis putih condong dengan angka merah besar ("Perlu segera RM20,000"), watak sedih.
-4. **Kiraan**: latar hijau pudar, tajuk hijau tebal ("Kiraan sama"), kad putih bulat bucu muncul satu demi satu (label kiri, nilai kanan), baris akhir disorot krim dengan nilai merah.
-5. **Proses**: kad dokumen / surat (satu besar lawan banyak kecil), "...50 surat".
-6. **Masa berlalu**: lencana pil merah ("Bulan 2/4/7/10"), dua lajur nilai (merah lawan hijau) yang berubah setiap bulan; kad hitam "10 BULAN / KEMUDIAN" (putih + kuning).
-7. **Bukti**: carta bar hijau menurun dengan nilai atas bar, jumlah besar "Total RM1,100".
-8. **Pengajaran + CTA**: gelembung petikan ("Pecahkan kecil-kecil..."), kemudian latar gelap berbintang, teks putih + sorot kuning, objek produk berkilau, butang pil emas "Komen "EMAS"".
+## Rentak dan struktur edit
+- Satu ayat suara = satu beat visual (2–4 s). Visual berubah ikut ayat, bukan ikut masa tetap.
+- Struktur cerita: **hook → kenal dua pilihan → masalah → kiraan → masa berlalu → bukti (carta) → pengajaran → CTA**.
+- Dua watak/pilihan bandingan dari awal hingga akhir; warna setiap pilihan kekal (kiri merah/pink, kanan hijau).
 
-## Gaya teks
-| Jenis | Gaya |
+## Peralihan (transition)
+| Teknik | Cara | Tempoh |
+|---|---|---|
+| E1 **Cross-dissolve** | Babak lama pudar ke babak baru (bertindih), satu-satunya peralihan utama | ~0.5 s (15 frame) |
+| E2 **Dip ke gelap** | Tukar suasana (siang → malam / masalah): latar dimalapkan + cahaya lampu | ~0.5 s |
+| E3 **Kad hitam lompat masa** | Skrin hitam, teks besar 2 baris (putih + kuning) untuk "X kemudian" | 1–1.5 s |
+| E4 **Blur + zoom masuk penutup** | Babak akhir kabur dan gelap, objek utama muncul di tengah | ~0.7 s |
+Elak wipe/spin/glitch; video ini tenang dan bersih.
+
+## Animasi dalam babak
+| Teknik | Cara |
 |---|---|
-| **Subtitle ucapan** | Poppins **Bold 700**, **putih**, **outline hitam tebal**, huruf rapat (letter-spacing negatif), tengah, ~72–75% tinggi skrin, 1–3 baris, **tanpa latar** |
-| Tajuk hook | Poppins ExtraBold 800 huruf besar, baris 1 putih, baris 2 kuning `#FFCE45`, outline hitam |
-| Tajuk babak | Poppins ExtraBold, hijau gelap `#1F6B47`, tanpa outline |
-| Angka penting | Merah `#D9443A` (rugi/masalah), hijau `#2E8B57` (untung/penyelesaian) |
-| Teks penutup | Putih + baris sorot kuning, atas latar gelap |
+| E5 **Tajuk hook wipe** | Tajuk huruf besar masuk baris demi baris (putih, kemudian kuning), keluar dengan slide ke kiri |
+| E6 **Prop jatuh/pop ikut ayat** | Objek muncul tepat bila disebut dalam suara (spring kecil, sedikit lantun) |
+| E7 **Grid kepingan** | Banyak item kecil muncul berperingkat; item ditanda/dibuang satu set setiap beat |
+| E8 **Kad bertingkat** | Baris kad muncul satu demi satu (stagger ~0.5 s); baris akhir disorot warna lain |
+| E9 **Nilai dikemas kini** | Lencana masa (pil merah) bertukar, nombor dua lajur berubah tanpa tukar babak |
+| E10 **Carta bar tumbuh** | Bar naik satu demi satu dengan label atas bar, kemudian jumlah besar muncul |
+| E11 **Kad notis condong** | Kad putih sedikit condong, angka besar merah, pop masuk |
+| E12 **Gelembung petikan** | Gelembung putih teks hijau, pop dari arah watak |
+| E13 **Ekspresi watak** | Watak tukar muka (gembira/sedih/risau) ikut cerita; gerak halus (nafas/lantun) sentiasa |
+| E14 **Penutup berkilau** | Latar gelap berbintang berkelip, sinar di belakang objek, teks putih + sorot kuning, butang CTA pil keemasan berdenyut |
 
-## Teknik (C1–C10)
-- C1 Tajuk hook 2 warna (putih/kuning) dengan outline.
-- C2 Dua watak bandingan, warna baju berbeza (pink vs hijau) yang kekal sepanjang video.
-- C3 Skrin belah dua latar pastel.
-- C4 Babak malam untuk masalah/tekanan.
-- C5 Kad kiraan bertingkat (stagger ~0.6 s), baris akhir disorot.
-- C6 Lencana masa (Bulan N) + lajur nilai yang dikemas kini.
-- C7 Kad hitam lompat masa ("X BULAN KEMUDIAN").
-- C8 Carta bar tumbuh satu demi satu + jumlah.
-- C9 Gelembung petikan watak (teks hijau atas kad putih).
-- C10 Penutup gelap berbintang + objek berkilau + butang CTA pil emas berdenyut.
-Peralihan: pudar silang (cross-fade) lembut antara babak; tiada peralihan berlebihan.
+## Teks
+- **Subtitle ucapan:** Poppins Bold putih, outline hitam tebal, tanpa latar, satu ayat sepaparan, ikut masa suara (skill `video-subtitle-style`).
+- **Tajuk hook:** Poppins ExtraBold huruf besar, putih + kuning `#FFCE45`, outline hitam.
+- **Tajuk babak:** Poppins ExtraBold hijau gelap `#1F6B47`, tanpa outline.
+- **Angka:** merah `#D9443A` = rugi/masalah, hijau `#2E8B57` = penyelesaian.
+
+## Palet
+Bilik siang `#FCE3C8` + lantai `#C89A63`; belah pink `#F9DDE3` / hijau `#DCEFE3`; malam `#2E3460`;
+latar kiraan hijau pudar `#D7ECE4`; latar masa krim `#FBF1DC`; penutup gelap `#0E1530`.
+
+## Audio
+Suara latar jelas di depan; muzik latar lembut diperlahankan bawah suara; SFX pop kecil bila prop/kad muncul.
 
 ## Cara bina dalam pg-alia
-Komposisi Remotion `src/cerita2d/` (skill `video-infografik-cerita-2d`). Watak guna komponen `Character`
-sedia ada (versi ringkas); untuk watak ilustrasi penuh seperti rujukan, jana dengan Higgsfield (sahkan kos kredit dulu)
-dan letak sebagai imej dalam `public/`.
+Komposisi Remotion `src/cerita2d/` (skill `video-infografik-cerita-2d`).

@@ -449,10 +449,11 @@ const BeatSubtitle: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-// Peralihan: setiap beat pudar masuk 8 frame.
-const Beat: React.FC<{ beat: Cerita2DBeat }> = ({ beat }) => {
+// Peralihan E1: cross-dissolve, beat baru bertindih atas beat lama selama XFADE frame.
+const XFADE = 15;
+const Beat: React.FC<{ beat: Cerita2DBeat; first: boolean }> = ({ beat, first }) => {
   const frame = useCurrentFrame();
-  const fade = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: "clamp" });
+  const fade = first ? 1 : interpolate(frame, [0, XFADE], [0, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ opacity: fade, overflow: "hidden" }}>
       <SceneView scene={beat.scene} />
@@ -468,9 +469,10 @@ export const Cerita2D: React.FC<Cerita2DSpec> = ({ beats }) => {
     <AbsoluteFill style={{ background: "#000" }}>
       {beats.map((b, i) => {
         const dur = beatFrames(b);
+        const start = i === 0 ? 0 : from - XFADE;
         const el = (
-          <Sequence key={i} from={from} durationInFrames={dur}>
-            <Beat beat={b} />
+          <Sequence key={i} from={start} durationInFrames={dur + (i === 0 ? 0 : XFADE)}>
+            <Beat beat={b} first={i === 0} />
           </Sequence>
         );
         from += dur;
