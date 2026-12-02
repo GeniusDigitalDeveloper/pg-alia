@@ -1,11 +1,11 @@
 ---
 name: alia-video
-description: Kunci induk video pg-alia. Guna bila ustaz taip "ALIA-VIDEO", "/alia-video" atau letak kunci ALIA-VIDEO dalam permintaan jana video. Ia gabungkan semua skill video + infografik dalam repo ini dan pilih yang sesuai secara automatik.
+description: Kunci induk video pg-alia. Guna bila ustaz taip "alia.pg" (kunci utama), "ALIA-VIDEO" atau "/alia-video", atau letak kunci itu dalam permintaan jana video. Ia gabungkan semua skill video + infografik dalam repo ini dan pilih yang sesuai secara automatik.
 ---
 
-# ALIA-VIDEO (kunci induk semua skill video)
+# alia.pg (kunci induk semua skill video)
 
-Bila mesej ustaz ada **`ALIA-VIDEO`**, guna aliran ini untuk sebarang video.
+Bila mesej ustaz ada **`alia.pg`** (atau nama lama `ALIA-VIDEO`), guna aliran ini untuk sebarang video.
 
 ## 1. Kenal pasti jenis video, pilih skill
 | Permintaan | Skill utama |
@@ -37,7 +37,7 @@ Sokongan (guna ikut keperluan): `video-script-bm`, `short-form-video-script`, `v
 
 Format ringkas untuk ustaz:
 ```
-ALIA-VIDEO
+alia.pg
 Topik : 
 Jenis : (cerita 2D / kolaj kertas / motion / auto)
 Tempoh : (contoh 60 saat)
