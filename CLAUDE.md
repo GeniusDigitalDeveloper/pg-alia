@@ -46,11 +46,14 @@ video (tetap)": Poppins **Bold (700)** putih, outline hitam tebal tanpa latar, s
 Traditional Arabic. Blok "Gaya teks video" (Poppins Bold `#4FC3F7`) kekal untuk teks video lain
 (tajuk, teks bergerak) selain subtitle ucapan. Skill `video-subtitle-style` ialah rujukan tetap.
 
-## Kunci induk video: `alia.pg`
+## Kunci video (dua kunci)
 
-Bila ustaz taip **`alia.pg`** (atau nama lama `ALIA-VIDEO` / `/alia-video`) dalam permintaan video, guna skill
-`.claude/skills/alia-video`: ia gabungkan semua skill video + infografik dalam repo ini, pilih skill
-yang sesuai, guna gaya subtitle tetap, dan ikut aliran preview dulu, render bila ustaz sebut "render".
+| Kunci | Skill | Isi |
+|---|---|---|
+| **`ALIA-VIDEO`** ("alia video", `/alia-video`) | `.claude/skills/alia-video` | Set skill video asal: infografik kolaj kertas, video AI, motion pro, infografik 2D umum, Remotion |
+| **`alia.pg`** ("alia pg", `/alia-pg`) | `.claude/skills/alia-pg` | Skill terkini: gaya edit infografik cerita 2D bandingan (`video-infografik-cerita-2d`) |
+
+Kedua-dua guna gaya subtitle tetap dan aliran preview dulu, render bila ustaz sebut "render".
 
 ## Remotion (projek dalam repo ini)
 

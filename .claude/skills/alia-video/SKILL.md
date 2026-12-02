@@ -1,16 +1,16 @@
 ---
 name: alia-video
-description: Kunci induk video pg-alia. Guna bila ustaz taip "alia.pg" (kunci utama), "ALIA-VIDEO" atau "/alia-video", atau letak kunci itu dalam permintaan jana video. Ia gabungkan semua skill video + infografik dalam repo ini dan pilih yang sesuai secara automatik.
+description: Kunci "ALIA-VIDEO" (juga "alia video", "/alia-video"). Guna bila ustaz letak kunci ini dalam permintaan jana video. Ia guna set skill video asal pg-alia (infografik kolaj kertas, video AI, motion pro, infografik 2D umum, Remotion) dan pilih yang sesuai. Untuk gaya edit infografik cerita 2D terkini, guna kunci alia.pg (skill alia-pg).
 ---
 
-# alia.pg (kunci induk semua skill video)
+# ALIA-VIDEO (set skill video asal)
 
-Bila mesej ustaz ada **`alia.pg`** (atau nama lama `ALIA-VIDEO`), guna aliran ini untuk sebarang video.
+Bila mesej ustaz ada **`ALIA-VIDEO`** / "alia video", guna aliran ini. Gaya infografik cerita 2D terkini
+ada di bawah kunci lain: **`alia.pg`** (skill `alia-pg`).
 
 ## 1. Kenal pasti jenis video, pilih skill
 | Permintaan | Skill utama |
 |---|---|
-| Infografik cerita/bandingan dua watak atau pilihan A vs B (apa-apa topik) | `video-infografik-cerita-2d` |
 | Infografik awareness gaya kolaj kertas (hukum, hibah, faraid) | `video-infografik` |
 | Motion graphic gaya @brandlogistics | `video-ai` |
 | Kinetic text, glass UI, timeline, portfolio | `motion-pro` |
@@ -37,9 +37,9 @@ Sokongan (guna ikut keperluan): `video-script-bm`, `short-form-video-script`, `v
 
 Format ringkas untuk ustaz:
 ```
-alia.pg
+ALIA-VIDEO
 Topik : 
-Jenis : (cerita 2D / kolaj kertas / motion / auto)
+Jenis : (kolaj kertas / video AI / motion / auto)
 Tempoh : (contoh 60 saat)
 Suara : (suara ustaz / ElevenLabs / tiada)
 CTA : 
