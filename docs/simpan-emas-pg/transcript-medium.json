@@ -1,0 +1,953 @@
+[
+ {
+  "start": 0.0,
+  "end": 5.66,
+  "text": "Saya nak tanya satu soalan. Siapa dekat sini dah berkerja, setiap bulan ada gaji masuk.",
+  "words": [
+   {
+    "w": " Saya",
+    "s": 0.0,
+    "e": 0.64
+   },
+   {
+    "w": " nak",
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "w": " tanya",
+    "s": 0.8,
+    "e": 1.02
+   },
+   {
+    "w": " satu",
+    "s": 1.02,
+    "e": 1.28
+   },
+   {
+    "w": " soalan.",
+    "s": 1.28,
+    "e": 1.84
+   },
+   {
+    "w": " Siapa",
+    "s": 2.06,
+    "e": 2.32
+   },
+   {
+    "w": " dekat",
+    "s": 2.32,
+    "e": 2.6
+   },
+   {
+    "w": " sini",
+    "s": 2.6,
+    "e": 2.92
+   },
+   {
+    "w": " dah",
+    "s": 2.92,
+    "e": 3.08
+   },
+   {
+    "w": " berkerja,",
+    "s": 3.08,
+    "e": 3.78
+   },
+   {
+    "w": " setiap",
+    "s": 4.04,
+    "e": 4.24
+   },
+   {
+    "w": " bulan",
+    "s": 4.24,
+    "e": 4.66
+   },
+   {
+    "w": " ada",
+    "s": 4.66,
+    "e": 4.88
+   },
+   {
+    "w": " gaji",
+    "s": 4.88,
+    "e": 5.08
+   },
+   {
+    "w": " masuk.",
+    "s": 5.08,
+    "e": 5.66
+   }
+  ]
+ },
+ {
+  "start": 6.12,
+  "end": 9.26,
+  "text": "Tapi, bila hujung bulan, tertanya-tanya, duit pergi mana ya?",
+  "words": [
+   {
+    "w": " Tapi,",
+    "s": 6.12,
+    "e": 6.54
+   },
+   {
+    "w": " bila",
+    "s": 6.68,
+    "e": 6.84
+   },
+   {
+    "w": " hujung",
+    "s": 6.84,
+    "e": 7.08
+   },
+   {
+    "w": " bulan,",
+    "s": 7.08,
+    "e": 7.5
+   },
+   {
+    "w": " tertanya",
+    "s": 7.54,
+    "e": 7.88
+   },
+   {
+    "w": "-tanya,",
+    "s": 7.88,
+    "e": 8.24
+   },
+   {
+    "w": " duit",
+    "s": 8.28,
+    "e": 8.44
+   },
+   {
+    "w": " pergi",
+    "s": 8.44,
+    "e": 8.7
+   },
+   {
+    "w": " mana",
+    "s": 8.7,
+    "e": 8.98
+   },
+   {
+    "w": " ya?",
+    "s": 8.98,
+    "e": 9.26
+   }
+  ]
+ },
+ {
+  "start": 9.82,
+  "end": 12.74,
+  "text": "Ok, cuba komen saya kalau pernah rasa macam ni.",
+  "words": [
+   {
+    "w": " Ok,",
+    "s": 9.82,
+    "e": 10.0
+   },
+   {
+    "w": " cuba",
+    "s": 10.38,
+    "e": 10.62
+   },
+   {
+    "w": " komen",
+    "s": 10.62,
+    "e": 10.88
+   },
+   {
+    "w": " saya",
+    "s": 10.88,
+    "e": 11.32
+   },
+   {
+    "w": " kalau",
+    "s": 11.32,
+    "e": 11.64
+   },
+   {
+    "w": " pernah",
+    "s": 11.64,
+    "e": 11.9
+   },
+   {
+    "w": " rasa",
+    "s": 11.9,
+    "e": 12.2
+   },
+   {
+    "w": " macam",
+    "s": 12.2,
+    "e": 12.48
+   },
+   {
+    "w": " ni.",
+    "s": 12.48,
+    "e": 12.74
+   }
+  ]
+ },
+ {
+  "start": 13.3,
+  "end": 20.38,
+  "text": "Sebenarnya, masalah kita bukan tak cukup pendapatan, tapi kita belum jumpa cara menyimpan yang sesuai dengan diri kita.",
+  "words": [
+   {
+    "w": " Sebenarnya,",
+    "s": 13.3,
+    "e": 13.86
+   },
+   {
+    "w": " masalah",
+    "s": 14.08,
+    "e": 14.36
+   },
+   {
+    "w": " kita",
+    "s": 14.36,
+    "e": 14.78
+   },
+   {
+    "w": " bukan",
+    "s": 14.78,
+    "e": 15.1
+   },
+   {
+    "w": " tak",
+    "s": 15.1,
+    "e": 15.28
+   },
+   {
+    "w": " cukup",
+    "s": 15.28,
+    "e": 15.48
+   },
+   {
+    "w": " pendapatan,",
+    "s": 15.48,
+    "e": 16.24
+   },
+   {
+    "w": " tapi",
+    "s": 16.56,
+    "e": 16.92
+   },
+   {
+    "w": " kita",
+    "s": 16.92,
+    "e": 17.56
+   },
+   {
+    "w": " belum",
+    "s": 17.56,
+    "e": 17.74
+   },
+   {
+    "w": " jumpa",
+    "s": 17.74,
+    "e": 18.22
+   },
+   {
+    "w": " cara",
+    "s": 18.22,
+    "e": 18.5
+   },
+   {
+    "w": " menyimpan",
+    "s": 18.5,
+    "e": 18.98
+   },
+   {
+    "w": " yang",
+    "s": 18.98,
+    "e": 19.18
+   },
+   {
+    "w": " sesuai",
+    "s": 19.18,
+    "e": 19.52
+   },
+   {
+    "w": " dengan",
+    "s": 19.52,
+    "e": 19.76
+   },
+   {
+    "w": " diri",
+    "s": 19.76,
+    "e": 20.06
+   },
+   {
+    "w": " kita.",
+    "s": 20.06,
+    "e": 20.38
+   }
+  ]
+ },
+ {
+  "start": 20.82,
+  "end": 24.16,
+  "text": "Kalau selalu jadi macam ni, cuba ubah cara kita menyimpan.",
+  "words": [
+   {
+    "w": " Kalau",
+    "s": 20.82,
+    "e": 21.1
+   },
+   {
+    "w": " selalu",
+    "s": 21.1,
+    "e": 21.58
+   },
+   {
+    "w": " jadi",
+    "s": 21.58,
+    "e": 21.8
+   },
+   {
+    "w": " macam",
+    "s": 21.8,
+    "e": 22.06
+   },
+   {
+    "w": " ni,",
+    "s": 22.06,
+    "e": 22.4
+   },
+   {
+    "w": " cuba",
+    "s": 22.74,
+    "e": 22.96
+   },
+   {
+    "w": " ubah",
+    "s": 22.96,
+    "e": 23.12
+   },
+   {
+    "w": " cara",
+    "s": 23.12,
+    "e": 23.38
+   },
+   {
+    "w": " kita",
+    "s": 23.38,
+    "e": 23.66
+   },
+   {
+    "w": " menyimpan.",
+    "s": 23.66,
+    "e": 24.16
+   }
+  ]
+ },
+ {
+  "start": 24.16,
+  "end": 30.16,
+  "text": "Bila ada duit dalam bank, kita mudah tergoda nak berbelanja. Nampak barang menarik sikit, terus langsung nak beli.",
+  "words": [
+   {
+    "w": " Bila",
+    "s": 24.16,
+    "e": 24.84
+   },
+   {
+    "w": " ada",
+    "s": 24.84,
+    "e": 25.02
+   },
+   {
+    "w": " duit",
+    "s": 25.02,
+    "e": 25.2
+   },
+   {
+    "w": " dalam",
+    "s": 25.2,
+    "e": 25.52
+   },
+   {
+    "w": " bank,",
+    "s": 25.52,
+    "e": 25.82
+   },
+   {
+    "w": " kita",
+    "s": 26.06,
+    "e": 26.22
+   },
+   {
+    "w": " mudah",
+    "s": 26.22,
+    "e": 26.5
+   },
+   {
+    "w": " tergoda",
+    "s": 26.5,
+    "e": 26.9
+   },
+   {
+    "w": " nak",
+    "s": 26.9,
+    "e": 27.08
+   },
+   {
+    "w": " berbelanja.",
+    "s": 27.08,
+    "e": 28.02
+   },
+   {
+    "w": " Nampak",
+    "s": 28.2,
+    "e": 28.44
+   },
+   {
+    "w": " barang",
+    "s": 28.44,
+    "e": 28.7
+   },
+   {
+    "w": " menarik",
+    "s": 28.7,
+    "e": 29.0
+   },
+   {
+    "w": " sikit,",
+    "s": 29.0,
+    "e": 29.44
+   },
+   {
+    "w": " terus",
+    "s": 29.56,
+    "e": 29.72
+   },
+   {
+    "w": " langsung",
+    "s": 29.72,
+    "e": 29.96
+   },
+   {
+    "w": " nak",
+    "s": 29.96,
+    "e": 30.14
+   },
+   {
+    "w": " beli.",
+    "s": 30.14,
+    "e": 30.42
+   }
+  ]
+ },
+ {
+  "start": 30.8,
+  "end": 35.82,
+  "text": "Tapi, bila kita mula menyimpan emas, kita jadi lebih bersemangat nak kumpul gram demi gram.",
+  "words": [
+   {
+    "w": " Tapi,",
+    "s": 30.8,
+    "e": 31.18
+   },
+   {
+    "w": " bila",
+    "s": 31.38,
+    "e": 31.54
+   },
+   {
+    "w": " kita",
+    "s": 31.54,
+    "e": 31.82
+   },
+   {
+    "w": " mula",
+    "s": 31.82,
+    "e": 32.06
+   },
+   {
+    "w": " menyimpan",
+    "s": 32.06,
+    "e": 32.46
+   },
+   {
+    "w": " emas,",
+    "s": 32.46,
+    "e": 32.88
+   },
+   {
+    "w": " kita",
+    "s": 33.04,
+    "e": 33.28
+   },
+   {
+    "w": " jadi",
+    "s": 33.28,
+    "e": 33.5
+   },
+   {
+    "w": " lebih",
+    "s": 33.5,
+    "e": 33.78
+   },
+   {
+    "w": " bersemangat",
+    "s": 33.78,
+    "e": 34.36
+   },
+   {
+    "w": " nak",
+    "s": 34.36,
+    "e": 34.52
+   },
+   {
+    "w": " kumpul",
+    "s": 34.52,
+    "e": 34.88
+   },
+   {
+    "w": " gram",
+    "s": 34.88,
+    "e": 35.12
+   },
+   {
+    "w": " demi",
+    "s": 35.12,
+    "e": 35.46
+   },
+   {
+    "w": " gram.",
+    "s": 35.46,
+    "e": 35.82
+   }
+  ]
+ },
+ {
+  "start": 36.3,
+  "end": 40.24,
+  "text": "Lagi banyak kita kumpul, lagi seronok kita tengok simpanan yang bertambah.",
+  "words": [
+   {
+    "w": " Lagi",
+    "s": 36.3,
+    "e": 36.54
+   },
+   {
+    "w": " banyak",
+    "s": 36.54,
+    "e": 36.84
+   },
+   {
+    "w": " kita",
+    "s": 36.84,
+    "e": 37.08
+   },
+   {
+    "w": " kumpul,",
+    "s": 37.08,
+    "e": 37.44
+   },
+   {
+    "w": " lagi",
+    "s": 37.6,
+    "e": 37.74
+   },
+   {
+    "w": " seronok",
+    "s": 37.74,
+    "e": 38.2
+   },
+   {
+    "w": " kita",
+    "s": 38.2,
+    "e": 38.54
+   },
+   {
+    "w": " tengok",
+    "s": 38.54,
+    "e": 38.84
+   },
+   {
+    "w": " simpanan",
+    "s": 38.84,
+    "e": 39.4
+   },
+   {
+    "w": " yang",
+    "s": 39.4,
+    "e": 39.52
+   },
+   {
+    "w": " bertambah.",
+    "s": 39.52,
+    "e": 40.24
+   }
+  ]
+ },
+ {
+  "start": 40.44,
+  "end": 43.86,
+  "text": "Asingkan duit simpanan terlebih dahulu setiap kali kita gaji.",
+  "words": [
+   {
+    "w": " Asingkan",
+    "s": 40.44,
+    "e": 40.78
+   },
+   {
+    "w": " duit",
+    "s": 40.78,
+    "e": 41.02
+   },
+   {
+    "w": " simpanan",
+    "s": 41.02,
+    "e": 41.5
+   },
+   {
+    "w": " terlebih",
+    "s": 41.5,
+    "e": 41.92
+   },
+   {
+    "w": " dahulu",
+    "s": 41.92,
+    "e": 42.36
+   },
+   {
+    "w": " setiap",
+    "s": 42.36,
+    "e": 42.78
+   },
+   {
+    "w": " kali",
+    "s": 42.78,
+    "e": 42.94
+   },
+   {
+    "w": " kita",
+    "s": 42.94,
+    "e": 43.18
+   },
+   {
+    "w": " gaji.",
+    "s": 43.18,
+    "e": 43.86
+   }
+  ]
+ },
+ {
+  "start": 44.08,
+  "end": 48.32,
+  "text": "Kalau sesuai dengan matlamat dan kemampuan, tukarkan sebahagian kepada emas.",
+  "words": [
+   {
+    "w": " Kalau",
+    "s": 44.08,
+    "e": 44.22
+   },
+   {
+    "w": " sesuai",
+    "s": 44.22,
+    "e": 44.6
+   },
+   {
+    "w": " dengan",
+    "s": 44.6,
+    "e": 44.82
+   },
+   {
+    "w": " matlamat",
+    "s": 44.82,
+    "e": 45.36
+   },
+   {
+    "w": " dan",
+    "s": 45.36,
+    "e": 45.56
+   },
+   {
+    "w": " kemampuan,",
+    "s": 45.56,
+    "e": 46.36
+   },
+   {
+    "w": " tukarkan",
+    "s": 46.56,
+    "e": 46.98
+   },
+   {
+    "w": " sebahagian",
+    "s": 46.98,
+    "e": 47.56
+   },
+   {
+    "w": " kepada",
+    "s": 47.56,
+    "e": 47.84
+   },
+   {
+    "w": " emas.",
+    "s": 47.84,
+    "e": 48.32
+   }
+  ]
+ },
+ {
+  "start": 48.32,
+  "end": 56.2,
+  "text": "Emas bukan sahaja membantu kita memperbagaikan simpanan, malah boleh membantu kita lebih berdisiplin supaya tidak mudah boros.",
+  "words": [
+   {
+    "w": " Emas",
+    "s": 48.32,
+    "e": 48.88
+   },
+   {
+    "w": " bukan",
+    "s": 48.88,
+    "e": 49.2
+   },
+   {
+    "w": " sahaja",
+    "s": 49.2,
+    "e": 49.5
+   },
+   {
+    "w": " membantu",
+    "s": 49.5,
+    "e": 49.96
+   },
+   {
+    "w": " kita",
+    "s": 49.96,
+    "e": 50.32
+   },
+   {
+    "w": " memperbagaikan",
+    "s": 50.32,
+    "e": 51.1
+   },
+   {
+    "w": " simpanan,",
+    "s": 51.1,
+    "e": 51.82
+   },
+   {
+    "w": " malah",
+    "s": 52.02,
+    "e": 52.44
+   },
+   {
+    "w": " boleh",
+    "s": 52.44,
+    "e": 52.7
+   },
+   {
+    "w": " membantu",
+    "s": 52.7,
+    "e": 53.18
+   },
+   {
+    "w": " kita",
+    "s": 53.18,
+    "e": 53.46
+   },
+   {
+    "w": " lebih",
+    "s": 53.46,
+    "e": 53.7
+   },
+   {
+    "w": " berdisiplin",
+    "s": 53.7,
+    "e": 54.44
+   },
+   {
+    "w": " supaya",
+    "s": 54.44,
+    "e": 54.88
+   },
+   {
+    "w": " tidak",
+    "s": 54.88,
+    "e": 55.14
+   },
+   {
+    "w": " mudah",
+    "s": 55.14,
+    "e": 55.4
+   },
+   {
+    "w": " boros.",
+    "s": 55.4,
+    "e": 56.2
+   }
+  ]
+ },
+ {
+  "start": 56.48,
+  "end": 62.46,
+  "text": "Saya nak tanya tuan-tuan, kalau ada duit lebih, tuan-tuan jenis suka berbelanja atau suka kumpul simpanan?",
+  "words": [
+   {
+    "w": " Saya",
+    "s": 56.48,
+    "e": 56.56
+   },
+   {
+    "w": " nak",
+    "s": 56.56,
+    "e": 56.7
+   },
+   {
+    "w": " tanya",
+    "s": 56.7,
+    "e": 56.94
+   },
+   {
+    "w": " tuan",
+    "s": 56.94,
+    "e": 57.22
+   },
+   {
+    "w": "-tuan,",
+    "s": 57.22,
+    "e": 57.52
+   },
+   {
+    "w": " kalau",
+    "s": 57.88,
+    "e": 58.04
+   },
+   {
+    "w": " ada",
+    "s": 58.04,
+    "e": 58.26
+   },
+   {
+    "w": " duit",
+    "s": 58.26,
+    "e": 58.42
+   },
+   {
+    "w": " lebih,",
+    "s": 58.42,
+    "e": 58.92
+   },
+   {
+    "w": " tuan",
+    "s": 59.16,
+    "e": 59.42
+   },
+   {
+    "w": "-tuan",
+    "s": 59.42,
+    "e": 59.58
+   },
+   {
+    "w": " jenis",
+    "s": 59.58,
+    "e": 59.8
+   },
+   {
+    "w": " suka",
+    "s": 59.8,
+    "e": 60.02
+   },
+   {
+    "w": " berbelanja",
+    "s": 60.02,
+    "e": 60.68
+   },
+   {
+    "w": " atau",
+    "s": 60.68,
+    "e": 61.06
+   },
+   {
+    "w": " suka",
+    "s": 61.06,
+    "e": 61.36
+   },
+   {
+    "w": " kumpul",
+    "s": 61.36,
+    "e": 61.68
+   },
+   {
+    "w": " simpanan?",
+    "s": 61.68,
+    "e": 62.46
+   }
+  ]
+ },
+ {
+  "start": 62.74,
+  "end": 66.9,
+  "text": "Kalau nak belajar cara menyimpan emas, DM saya insyaAllah saya bantu sebaiknya.",
+  "words": [
+   {
+    "w": " Kalau",
+    "s": 62.74,
+    "e": 62.9
+   },
+   {
+    "w": " nak",
+    "s": 62.9,
+    "e": 63.04
+   },
+   {
+    "w": " belajar",
+    "s": 63.04,
+    "e": 63.34
+   },
+   {
+    "w": " cara",
+    "s": 63.34,
+    "e": 63.6
+   },
+   {
+    "w": " menyimpan",
+    "s": 63.6,
+    "e": 64.18
+   },
+   {
+    "w": " emas,",
+    "s": 64.18,
+    "e": 64.58
+   },
+   {
+    "w": " DM",
+    "s": 64.76,
+    "e": 64.92
+   },
+   {
+    "w": " saya",
+    "s": 64.92,
+    "e": 65.3
+   },
+   {
+    "w": " insyaAllah",
+    "s": 65.3,
+    "e": 65.78
+   },
+   {
+    "w": " saya",
+    "s": 65.78,
+    "e": 65.98
+   },
+   {
+    "w": " bantu",
+    "s": 65.98,
+    "e": 66.28
+   },
+   {
+    "w": " sebaiknya.",
+    "s": 66.28,
+    "e": 66.9
+   }
+  ]
+ }
+]

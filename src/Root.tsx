@@ -7,8 +7,8 @@ import { videos } from "./videos";
 import { withVoice } from "./voice";
 import { Cerita2D, cerita2dFrames } from "./cerita2d/Cerita2D";
 import { cerita2dVideos } from "./cerita2d/videos";
-import { SimpanEmasPreview } from "./simpan-emas/SimpanEmasPreview";
-import { PREVIEW_FRAMES } from "./simpan-emas/data";
+import { SimpanEmas, SimpanEmasWindow } from "./simpan-emas/SimpanEmas";
+import { F, TOTAL_FRAMES } from "./simpan-emas/data";
 
 // Setiap video dalam src/videos/index.ts didaftarkan sebagai satu komposisi (id = nama render).
 export const RemotionRoot: React.FC = () => (
@@ -29,14 +29,24 @@ export const RemotionRoot: React.FC = () => (
         }}
       />
     ))}
-    {/* Cara Simpan Emas PG: preview 15.8s (footage asal + cutaway + overlay) */}
+    {/* Cara Simpan Emas PG: 100% infografik + suara asal raw (tiada footage/karakter) */}
     <Composition
-      id="simpan-emas-preview"
-      component={SimpanEmasPreview}
+      id="simpan-emas"
+      component={SimpanEmas}
       width={VIDEO.width}
       height={VIDEO.height}
       fps={VIDEO.fps}
-      durationInFrames={PREVIEW_FRAMES}
+      durationInFrames={TOTAL_FRAMES}
+    />
+    {/* Preview pendek (tetingkap 15s, bermula di langkah 40.3s raw) */}
+    <Composition
+      id="simpan-emas-preview"
+      component={SimpanEmasWindow}
+      width={VIDEO.width}
+      height={VIDEO.height}
+      fps={VIDEO.fps}
+      durationInFrames={450}
+      defaultProps={{ startFrame: F(40.2) }}
     />
     {/* Gaya Cerita 2D bandingan (skill video-infografik-cerita-2d) */}
     {cerita2dVideos.map((v) => (
