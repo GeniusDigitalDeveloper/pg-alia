@@ -175,3 +175,16 @@ This rule is enforced by the PreToolUse hook in
 is missing one of the platforms. If a platform is connected or disconnected in
 Metricool, update `REQUIRED` in that hook and the list above.
 
+
+## Deploy automatik (arahan tetap ustaz)
+
+Setiap kali selesai buat apa-apa kerja dalam repo ini, **terus deploy tanpa tanya ustaz**:
+
+1. Commit di branch kerja sesi dan push.
+2. Buka PR ke `main` (`gh api repos/GeniusDigitalDeveloper/pg-alia/pulls`) dan **terus merge**
+   (`gh api -X PUT repos/GeniusDigitalDeveloper/pg-alia/pulls/<n>/merge -f merge_method=merge`).
+3. Kalau nanti repo ini ada sasaran deploy (contoh Vercel/website), deploy juga selepas merge.
+4. Lepas siap, beritahu ustaz pautan PR dan apa yang masuk ke `main`.
+
+Pengecualian: render video penuh tetap ikut aliran "preview dulu, render bila ustaz sebut render",
+dan post ke media sosial tetap ikut template "MCP".
