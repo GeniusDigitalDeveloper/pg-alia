@@ -24,7 +24,7 @@ export const fonts = {
   sans: '"Poppins", "Helvetica Neue", Arial, sans-serif',
 };
 
-// Gaya subtitle ucapan tetap pg-alia (ikut video rujukan "Salin skill", Dis 2026):
+// Gaya subtitle ucapan tetap pg-alia (ikut gaya edit video rujukan ustaz, Dis 2026):
 // Poppins Bold 700, PUTIH, outline hitam tebal, huruf rapat, tengah, ~75% tinggi skrin, tanpa latar.
 // ==frasa== = sorot kuning. *perkataan* = Inggeris italic. Arab = Traditional Arabic (regular).
 export const subtitle = {

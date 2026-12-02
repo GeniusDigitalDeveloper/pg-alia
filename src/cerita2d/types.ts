@@ -22,7 +22,7 @@ export type Cerita2DScene =
     }
   // Carta bar menurun/menaik + jumlah.
   | { type: "chart"; title: string; values: number[]; total?: string }
-  // Kad hitam teks besar: "10 BULAN / KEMUDIAN".
+  // Kad hitam teks besar lompat masa: "X BULAN / KEMUDIAN".
   | { type: "card"; line1: string; line2?: string }
   // Watak bercakap dengan gelembung.
   | { type: "quote"; text: string; left: Side; right?: Side }
