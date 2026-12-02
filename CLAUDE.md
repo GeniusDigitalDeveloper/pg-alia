@@ -22,7 +22,7 @@ Every NEW repo must get these skills: run `.claude/scripts/sync-skills.sh <new-r
 ## Gaya subtitle tetap (semua video)
 Setiap video yang ada suara user bercakap (Hyperframes, Remotion, infografik, ffmpeg, apa-apa): subtitle ucapan = **Poppins SemiBold (600)**, warna **biru air cerah `#38BDF8`**, **perkataan Inggeris (contoh *actually*) dalam italic**, dan **teks Bahasa Arab dalam font Traditional Arabic (regular, tanpa bold/italic, warna sama `#38BDF8`)**. Ini hanya untuk subtitle ucapan, bukan font infografik. Butiran: skill `video-subtitle-style`, komponen `templates/video/remotion/Subtitle.tsx`.
 
-Skill tambahan dari repo lain: `customer-persona`, `humanizer`, `motion-pro`, `template-mcp`, `video-ai` (Video-Claude / pekayapahang) dan `video-infografik` (Video-Infografik; kod Remotion penuhnya ada dalam repo Video-Infografik).
+Skill tambahan dari repo lain: `customer-persona`, `humanizer`, `motion-pro`, `template-mcp`, `video-ai` (Video-Claude / pekayapahang) dan `video-infografik` (Video-Infografik).
 
 <!-- claude-kit:mula (diurus oleh Video-Claude/scripts/sync-claude-skills.sh, edit di sana) -->
 ## Panggilan pengguna
@@ -38,6 +38,29 @@ Pengecualian: teks **dalam infografik** (label, angka, carta) ikut gaya infograf
 Jika teks latar watak sedang bercakap, ia kekal Poppins Bold + biru air cerah.
 Terpakai untuk HyperFrames, Remotion dan FFmpeg, dalam semua repo.
 <!-- claude-kit:tamat -->
+
+## Keutamaan gaya subtitle ucapan (pg-alia)
+
+Untuk **subtitle/kapsyen ucapan**, peraturan IbnuYazidProject di atas **mengatasi** blok "Gaya teks
+video (tetap)": Poppins **SemiBold (600)**, `#38BDF8`, perkataan Inggeris italic, Arab dalam
+Traditional Arabic. Blok "Gaya teks video" (Poppins Bold `#4FC3F7`) kekal untuk teks video lain
+(tajuk, teks bergerak) selain subtitle ucapan. Skill `video-subtitle-style` ialah rujukan tetap.
+
+## Remotion (projek dalam repo ini)
+
+Projek Remotion infografik 9:16 (dari Video-Infografik) ada di akar repo: `src/`, `scripts/`,
+`public/`, `remotion.config.ts`. Satu video = satu fail data dalam `src/videos/`.
+
+- Pasang: `npm install` (node_modules tak di-commit). Preview: `npm run studio`.
+  Still: `npx remotion still src/index.ts <id> out/x.png --frame=60`. Render: `npm run render`.
+- Sari kata ucapan (`CaptionPill` dalam `src/components/Text.tsx`) ikut gaya IbnuYazidProject.
+  Tulis perkataan Inggeris sebagai `*actually*` dalam teks caption supaya jadi italic; teks Arab
+  dikesan automatik.
+- Skill rasmi Remotion (`remotion-dev/skills`): `remotion-best-practices` (mula di sini),
+  `remotion-create`, `remotion-markup`, `remotion-captions`, `remotion-render`, `remotion-studio`,
+  `remotion-docs` dan lain-lain dalam `.claude/skills/remotion-*`.
+- Komponen template tambahan: `templates/video/remotion/` (Subtitle, KineticText, Counter, dll).
+- Ikut aliran preview dulu, render penuh hanya bila ustaz sebut "render". MP4 ke `out/`, tak di-commit.
 
 ## Gaya video AI (@brandlogistics) — tambahan
 
