@@ -4,9 +4,9 @@ import {loadFont as loadNormal} from "@remotion/google-fonts/Poppins";
 import {loadFont as loadArabic} from "@remotion/google-fonts/Amiri";
 import {subtitle} from "./theme";
 
-// Poppins SemiBold (600), tegak untuk BM, italic untuk perkataan Inggeris.
-const normal = loadNormal("normal", {weights: ["600"]});
-const italic = loadNormal("italic", {weights: ["600"]});
+// Poppins Bold (700) putih, outline hitam tebal, tanpa latar; italic untuk perkataan Inggeris.
+const normal = loadNormal("normal", {weights: ["700"]});
+const italic = loadNormal("italic", {weights: ["700"]});
 // Traditional Arabic (font Microsoft) dahulu; Amiri hanya fallback jika fail tiada.
 const amiri = loadArabic("normal", {weights: ["400"], subsets: ["arabic"]});
 const isArabic = (t: string) => /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(t);
@@ -28,20 +28,7 @@ export const Subtitle: React.FC<{words: Word[]; perLine?: number}> = ({words, pe
   if (!ws.length || t > ws[ws.length - 1].end) return null;
   return (
     <AbsoluteFill style={{justifyContent: "flex-end", alignItems: "center", paddingBottom: subtitle.bottom}}>
-      <div
-        style={{
-          textAlign: "center",
-          lineHeight: 1.25,
-          margin: "0 60px",
-          padding: "14px 36px",
-          background: subtitle.glass.background,
-          backdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
-          WebkitBackdropFilter: `blur(${subtitle.glass.blur}px) saturate(180%)`,
-          border: subtitle.glass.border,
-          borderRadius: subtitle.glass.radius,
-          textShadow: subtitle.textShadow,
-        }}
-      >
+      <div style={{textAlign: "center", padding: "0 60px", lineHeight: 1.15, letterSpacing: subtitle.letterSpacing}}>
         {line.map((w, i) => {
           const ar = w.ar || isArabic(w.text);
           return (
@@ -54,6 +41,9 @@ export const Subtitle: React.FC<{words: Word[]; perLine?: number}> = ({words, pe
               direction: ar ? "rtl" : "ltr",
               fontSize: ar ? subtitle.arabic.size : subtitle.size,
               color: subtitle.color,
+              WebkitTextStroke: `${subtitle.stroke}px ${subtitle.strokeColor}`,
+              paintOrder: "stroke fill",
+              textShadow: "0 3px 0 rgba(0,0,0,0.25)",
               marginRight: 16,
             }}
           >

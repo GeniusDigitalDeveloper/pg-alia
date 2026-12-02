@@ -99,4 +99,6 @@ Templat tambahan: `templates/video/` (dokumen skrip/storyboard/senarai semak dan
 | `video` | When the user wants to create, generate, or produce video content using AI tools or progra... |
 | `free-llm-apis` | Pick and configure free LLM API providers. |
 - Anthropic cloud skills: docs, docx, pdf, pptx, xlsx, google-workspace, import-memory, morning, setup-writing-style, skill-creator, session-start-hook.
-- video-subtitle-style: gaya tetap subtitle ucapan (Poppins SemiBold, biru air cerah, Inggeris italic, Arab = Traditional Arabic).
+- video-subtitle-style: gaya tetap subtitle ucapan (Poppins Bold putih, outline hitam tebal tanpa latar, sorot kuning, Inggeris italic, Arab = Traditional Arabic)
+- video-infografik-cerita-2d: infografik cerita 2D bandingan dua watak (Remotion, src/cerita2d)
+- alia-video: KUNCI INDUK "ALIA-VIDEO" - gabung semua skill video + infografik

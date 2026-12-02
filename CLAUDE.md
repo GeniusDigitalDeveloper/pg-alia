@@ -20,7 +20,7 @@ Also included: Anthropic cloud skills (`docs`, `docx`, `pdf`, `pptx`, `xlsx`, `g
 Every NEW repo must get these skills: run `.claude/scripts/sync-skills.sh <new-repo-path>` right after creating/cloning it (it only adds missing skills, never overwrites) and commit the result. For an existing repo with a different skill set, run it again to top up.
 
 ## Gaya subtitle tetap (semua video)
-Setiap video yang ada suara user bercakap (Hyperframes, Remotion, infografik, ffmpeg, apa-apa): subtitle ucapan = **Poppins SemiBold (600)**, warna teks **kuning `#FFD60A`** atas latar **kaca silver gaya iOS (overlay 50%, blur)**, **perkataan Inggeris (contoh *actually*) dalam italic**, dan **teks Bahasa Arab dalam font Traditional Arabic (regular, tanpa bold/italic, warna sama `#FFD60A`)**. Ini hanya untuk subtitle ucapan, bukan font infografik. Butiran: skill `video-subtitle-style`, komponen `templates/video/remotion/Subtitle.tsx`.
+Setiap video yang ada suara user bercakap (Hyperframes, Remotion, infografik, ffmpeg, apa-apa): subtitle ucapan = **Poppins Bold (700) putih** dengan **outline hitam tebal, tanpa latar** (ikut video rujukan infografik cerita 2D), frasa penting **kuning `#FFCE45`**, **perkataan Inggeris (contoh *actually*) dalam italic**, dan **teks Bahasa Arab dalam font Traditional Arabic (regular, tanpa bold/italic, warna sama putih)**. Ini hanya untuk subtitle ucapan, bukan font infografik. Butiran: skill `video-subtitle-style`, komponen `templates/video/remotion/Subtitle.tsx`.
 
 Skill tambahan dari repo lain: `customer-persona`, `humanizer`, `motion-pro`, `template-mcp`, `video-ai` (Video-Claude / pekayapahang) dan `video-infografik` (Video-Infografik).
 
@@ -41,10 +41,16 @@ Terpakai untuk HyperFrames, Remotion dan FFmpeg, dalam semua repo.
 
 ## Keutamaan gaya subtitle ucapan (pg-alia)
 
-Untuk **subtitle/kapsyen ucapan**, peraturan IbnuYazidProject di atas **mengatasi** blok "Gaya teks
-video (tetap)": Poppins **SemiBold (600)**, teks kuning `#FFD60A` atas kaca silver iOS 50%, perkataan Inggeris italic, Arab dalam
+Untuk **subtitle/kapsyen ucapan**, peraturan "Gaya subtitle tetap" di atas **mengatasi** blok "Gaya teks
+video (tetap)": Poppins **Bold (700)** putih, outline hitam tebal tanpa latar, sorot kuning `#FFCE45`, perkataan Inggeris italic, Arab dalam
 Traditional Arabic. Blok "Gaya teks video" (Poppins Bold `#4FC3F7`) kekal untuk teks video lain
 (tajuk, teks bergerak) selain subtitle ucapan. Skill `video-subtitle-style` ialah rujukan tetap.
+
+## Kunci induk video: `ALIA-VIDEO`
+
+Bila ustaz taip **`ALIA-VIDEO`** (atau `/alia-video`) dalam permintaan video, guna skill
+`.claude/skills/alia-video`: ia gabungkan semua skill video + infografik dalam repo ini, pilih skill
+yang sesuai, guna gaya subtitle tetap, dan ikut aliran preview dulu, render bila ustaz sebut "render".
 
 ## Remotion (projek dalam repo ini)
 
@@ -53,9 +59,10 @@ Projek Remotion infografik 9:16 (dari Video-Infografik) ada di akar repo: `src/`
 
 - Pasang: `npm install` (node_modules tak di-commit). Preview: `npm run studio`.
   Still: `npx remotion still src/index.ts <id> out/x.png --frame=60`. Render: `npm run render`.
-- Sari kata ucapan (`CaptionPill` dalam `src/components/Text.tsx`) ikut gaya IbnuYazidProject.
-  Tulis perkataan Inggeris sebagai `*actually*` dalam teks caption supaya jadi italic; teks Arab
-  dikesan automatik.
+- Sari kata ucapan (`CaptionPill` dalam `src/components/Text.tsx`) ikut skill `video-subtitle-style`.
+  Tulis `*actually*` untuk Inggeris italic, `==frasa==` untuk sorot kuning; teks Arab dikesan automatik.
+- Gaya **cerita 2D bandingan** (dua watak, kad kiraan, carta, CTA): `src/cerita2d/`, skill
+  `video-infografik-cerita-2d`, analisis `docs/analisis-gaya-infografik-cerita-2d.md`.
 - Skill rasmi Remotion (`remotion-dev/skills`): `remotion-best-practices` (mula di sini),
   `remotion-create`, `remotion-markup`, `remotion-captions`, `remotion-render`, `remotion-studio`,
   `remotion-docs` dan lain-lain dalam `.claude/skills/remotion-*`.

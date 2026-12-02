@@ -5,6 +5,8 @@ import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource/poppins/600-italic.css";
 import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/700-italic.css";
+import "@fontsource/poppins/800.css";
 import "@fontsource/amiri/400.css";
 import { useEffect, useState } from "react";
 import { continueRender, delayRender } from "remotion";
@@ -17,6 +19,8 @@ const FACES = [
   '600 30px "Poppins"',
   'italic 600 30px "Poppins"',
   '700 30px "Poppins"',
+  'italic 700 30px "Poppins"',
+  '800 30px "Poppins"',
   '400 30px "Amiri"',
 ];
 
