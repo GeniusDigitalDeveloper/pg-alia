@@ -25,14 +25,25 @@ export const fonts = {
 };
 
 // Gaya subtitle ucapan tetap (ikut IbnuYazidProject, skill video-subtitle-style):
-// Poppins SemiBold 600, biru air cerah #38BDF8, Inggeris italic (*perkataan*),
+// Poppins SemiBold 600, teks KUNING #FFD60A (iOS system yellow), Inggeris italic (*perkataan*),
 // Arab = Traditional Arabic (regular, tanpa bold/italic), Amiri sebagai fallback.
+// Latar: kaca silver gaya iOS, overlay ~50% dengan blur.
 export const subtitle = {
   family: '"Poppins", "Helvetica Neue", Arial, sans-serif',
   weight: 600,
-  color: "#38BDF8",
+  color: "#FFD60A",
   strokeColor: "#0B1020",
   stroke: 5,
+  // Kaca silver iOS (overlay 50%)
+  glass: {
+    background: "rgba(199, 199, 204, 0.5)",
+    blur: 24,
+    border: "1px solid rgba(255, 255, 255, 0.55)",
+    highlight: "inset 0 1px 0 rgba(255, 255, 255, 0.6)",
+    shadow: "0 10px 30px rgba(0, 0, 0, 0.18)",
+  },
+  // Bayang gelap nipis supaya kuning jelas di atas kaca silver
+  textShadow: "0 1px 2px rgba(0, 0, 0, 0.55), 0 0 1px rgba(0, 0, 0, 0.7)",
   arabic: { family: '"Traditional Arabic", "Amiri", serif', weight: 400 },
 };
 
