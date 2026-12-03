@@ -198,3 +198,14 @@ Setiap kali selesai buat apa-apa kerja dalam repo ini, **terus deploy tanpa tany
 
 Pengecualian: render video penuh tetap ikut aliran "preview dulu, render bila ustaz sebut render",
 dan post ke media sosial tetap ikut template "MCP".
+
+
+## Karakter utama (KUNCI, jangan ubah tanpa arahan ustaz)
+
+Watak kartun 3D berniqab dari gambar ustaz: komponen `src/karakter/Karakter.tsx`, spesifikasi `docs/karakter/spesifikasi.md`,
+skill `.claude/skills/karakter-utama`, helaian rujukan komposisi `karakter-sheet`.
+
+- Niqab hitam menutup seluruh muka (tiada mata/mulut/ciri muka), tudung meroon, abaya hitam, kolar lengan khaki-zaitun.
+- Reka bentuk sama setiap video; sentiasa guna komponen `Karakter` (pose idle/wave/point/hold), jangan lukis semula.
+- Jangan ubah warna pakaian, bentuk niqab atau penampilan tanpa arahan ustaz.
+- Watak ini untuk video pendidikan simpanan emas Public Gold (boleh pegang jongkong `GoldBar3D`).

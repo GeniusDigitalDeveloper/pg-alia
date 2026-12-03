@@ -9,6 +9,7 @@ import { Cerita2D, cerita2dFrames } from "./cerita2d/Cerita2D";
 import { cerita2dVideos } from "./cerita2d/videos";
 import { SimpanEmas, SimpanEmasWindow } from "./simpan-emas/SimpanEmas";
 import { F, TOTAL_FRAMES } from "./simpan-emas/data";
+import { KarakterSheet } from "./karakter/KarakterSheet";
 
 // Setiap video dalam src/videos/index.ts didaftarkan sebagai satu komposisi (id = nama render).
 export const RemotionRoot: React.FC = () => (
@@ -48,6 +49,8 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={450}
       defaultProps={{ startFrame: F(40.2) }}
     />
+    {/* Helaian rujukan karakter utama (kunci reka bentuk) */}
+    <Composition id="karakter-sheet" component={KarakterSheet} width={1920} height={1080} fps={30} durationInFrames={90} />
     {/* Gaya Cerita 2D bandingan (skill video-infografik-cerita-2d) */}
     {cerita2dVideos.map((v) => (
       <Composition

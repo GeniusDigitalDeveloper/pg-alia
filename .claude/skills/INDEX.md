@@ -103,3 +103,5 @@ Templat tambahan: `templates/video/` (dokumen skrip/storyboard/senarai semak dan
 - video-infografik-cerita-2d: infografik cerita 2D bandingan dua watak (Remotion, src/cerita2d)
 - alia-video: KUNCI "ALIA-VIDEO" - set skill video asal (kolaj kertas, video AI, motion pro, Remotion)
 - alia-pg: KUNCI "alia.pg" - skill terkini, gaya edit infografik cerita 2D
+
+| – | `karakter-utama` | Karakter kartun 3D berniqab (watak utama video simpanan emas Public Gold); reka bentuk dikunci, tiada ciri muka. |
