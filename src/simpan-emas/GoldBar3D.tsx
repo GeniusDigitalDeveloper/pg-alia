@@ -40,21 +40,21 @@ const FaceArt: React.FC<{ weight?: string }> = ({ weight }) => (
     />
     {/* wordmark PUBLIC GOLD */}
     <div style={{ position: "absolute", left: 30, top: 28, width: 120, height: 86 }}>
-      <div style={{ position: "absolute", left: 43, top: 2, fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 23, letterSpacing: 0.5, ...ENGRAVE }}>
+      <div style={{ position: "absolute", left: 52, top: 4, fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 21, letterSpacing: 0.3, ...ENGRAVE }}>
         PUBLIC
       </div>
-      <div style={{ position: "absolute", left: -2, top: -4, fontFamily: '"Playfair Display", serif', fontWeight: 600, fontStyle: "italic", fontSize: 80, lineHeight: 1, ...ENGRAVE }}>
+      <div style={{ position: "absolute", left: -2, top: -2, fontFamily: '"Playfair Display", serif', fontWeight: 600, fontStyle: "italic", fontSize: 74, lineHeight: 1, ...ENGRAVE }}>
         G
       </div>
-      <div style={{ position: "absolute", left: 64, top: 38, fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 23, letterSpacing: 0.5, ...ENGRAVE }}>
+      <div style={{ position: "absolute", left: 62, top: 36, fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 21, letterSpacing: 0.3, ...ENGRAVE }}>
         OLD
       </div>
     </div>
     {/* butiran */}
-    <div style={{ position: "absolute", left: 16, right: 16, top: 128, textAlign: "center", fontFamily: '"Poppins", sans-serif', fontWeight: 600, ...ENGRAVE }}>
-      {weight && <div style={{ fontSize: 24, lineHeight: 1.2 }}>{weight}</div>}
-      <div style={{ fontSize: 24, lineHeight: 1.2 }}>999.9</div>
-      <div style={{ fontSize: 20, lineHeight: 1.25, letterSpacing: 0.5 }}>FINE GOLD</div>
+    <div style={{ position: "absolute", left: 16, right: 16, top: 112, textAlign: "center", fontFamily: '"Poppins", sans-serif', fontWeight: 600, ...ENGRAVE }}>
+      {weight && <div style={{ fontSize: 21, lineHeight: 1.15 }}>{weight}</div>}
+      <div style={{ fontSize: 21, lineHeight: 1.15 }}>999.9</div>
+      <div style={{ fontSize: 18, lineHeight: 1.2, letterSpacing: 0.4 }}>FINE GOLD</div>
     </div>
     {/* petak Penang Assayer */}
     <div
@@ -62,8 +62,8 @@ const FaceArt: React.FC<{ weight?: string }> = ({ weight }) => (
         position: "absolute",
         left: 34,
         right: 34,
-        top: 214,
-        height: 34,
+        top: 194,
+        height: 32,
         border: "2px solid #946A12",
         borderRadius: 3,
         display: "flex",
@@ -86,7 +86,7 @@ const FaceArt: React.FC<{ weight?: string }> = ({ weight }) => (
 );
 
 const W0 = 170;
-const H0 = 290;
+const H0 = 262;
 
 export const GoldBar3D: React.FC<{
   scale?: number;

@@ -345,21 +345,47 @@ const Tergoda: React.FC = () => (
 );
 
 // ================= 6. GRAM DEMI GRAM =================
-const BAR_SCALE = 0.9; // jongkong landscape 290x170 -> ~261x153
-const BAR_POS: { cx: number; y: number; t: number; rz: number; ry: number; ph: number }[] = [
-  { cx: 205, y: 770, t: 33.4, rz: -4, ry: -8, ph: 0 },
-  { cx: 540, y: 770, t: 33.9, rz: 3, ry: 6, ph: 20 },
-  { cx: 875, y: 770, t: 34.4, rz: -2, ry: -6, ph: 40 },
-  { cx: 372, y: 635, t: 34.9, rz: 3, ry: 8, ph: 60 },
-  { cx: 708, y: 635, t: 35.4, rz: -3, ry: -8, ph: 80 },
-  { cx: 540, y: 500, t: 35.9, rz: 2, ry: 4, ph: 100 },
-];
-const StackBar: React.FC<{ cx: number; y: number; t: number; rz: number; ry: number; ph: number }> = ({ cx, y, t, rz, ry, ph }) => {
+// Jongkong berdiri menegak (muka depan, teks tegak) atas lantai berkilat; makin tinggi = simpanan bertambah.
+const SCALES = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0];
+const BAR_GAP = 22;
+const BASE_Y = 840;
+const BAR_W0 = 170;
+const BAR_H0 = 262;
+const BAR_TIMES = [33.4, 33.9, 34.4, 34.9, 35.4, 35.9];
+const BAR_POS = (() => {
+  const total = SCALES.reduce((a, sc) => a + BAR_W0 * sc, 0) + BAR_GAP * (SCALES.length - 1);
+  let x = (1080 - total) / 2;
+  return SCALES.map((sc, i) => {
+    const o = { x, sc, t: BAR_TIMES[i], ry: (2.5 - i) * 5, ph: i * 18 };
+    x += BAR_W0 * sc + BAR_GAP;
+    return o;
+  });
+})();
+const StackBar: React.FC<{ x: number; sc: number; t: number; ry: number; ph: number }> = ({ x, sc, t, ry, ph }) => {
   const frame = useCurrentFrame();
-  const p = interpolate(frame, [F(t), F(t) + 16], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  const p = interpolate(frame, [F(t), F(t) + 16], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
   return (
-    <div style={{ position: "absolute", left: cx - (290 * BAR_SCALE) / 2, top: y, opacity: Math.min(p * 2, 1), transform: `translateY(${(1 - p) * -90}px)` }}>
-      <GoldBar3D orient="landscape" scale={BAR_SCALE} rx={48} ry={ry} rz={rz} spin={5} phase={ph} depth={26} shadow />
+    <div
+      style={{
+        position: "absolute",
+        left: x,
+        top: BASE_Y - BAR_H0 * sc,
+        opacity: Math.min(p * 2, 1),
+        transform: `translateY(${(1 - p) * 70}px)`,
+        WebkitBoxReflect: "below 4px linear-gradient(transparent 62%, rgba(255,255,255,0.3))",
+      }}
+    >
+      <GoldBar3D scale={sc} rx={-3} ry={ry} spin={5} phase={ph} depth={28} />
+    </div>
+  );
+};
+
+const Floor: React.FC = () => {
+  const r = useCue(33.3, 0, 12);
+  return (
+    <div style={{ position: "absolute", left: 0, top: BASE_Y - 40, width: 1080, height: 140, ...r }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 40, height: 100, background: "radial-gradient(ellipse at 50% 0%, rgba(232,184,75,0.22) 0%, rgba(232,184,75,0) 70%)" }} />
+      <div style={{ position: "absolute", left: 70, right: 70, top: 40, height: 2, background: "linear-gradient(90deg, rgba(232,184,75,0) 0%, rgba(232,184,75,0.75) 50%, rgba(232,184,75,0) 100%)" }} />
     </div>
   );
 };
@@ -367,10 +393,11 @@ const StackBar: React.FC<{ cx: number; y: number; t: number; rz: number; ry: num
 const Gram: React.FC = () => (
   <Scene from={SCENES.gram} to={SCENES.langkah}>
     <Pop t={31.0} style={{ position: "absolute", left: 90, top: 270, width: 900, display: "flex", alignItems: "center", justifyContent: "center", gap: 28 }}>
-      <GoldBar3D scale={0.42} rx={-8} ry={-26} spin={10} depth={24} />
+      <GoldBar3D scale={0.42} rx={-3} ry={-14} spin={10} depth={24} />
       <Txt size={60}>Mula simpan emas</Txt>
     </Pop>
     <Kick t={33.2} y={420} text="Gram demi gram" />
+    <Floor />
     {BAR_POS.map((b, i) => (
       <StackBar key={i} {...b} />
     ))}
@@ -420,7 +447,7 @@ const Langkah: React.FC = () => {
       <Card t={46.2} x={90} y={985} w={900} h={250} seed="lk-2" rot={0.7}>
         <div style={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, color: P.number }}>2</div>
         <Txt style={{ flex: 1 }}>Tukarkan sebahagian kepada emas</Txt>
-        <GoldBar3D scale={0.62} rx={-8} ry={-28} spin={12} depth={26} />
+        <GoldBar3D scale={0.62} rx={-3} ry={-14} spin={12} depth={26} />
       </Card>
     </Scene>
   );
@@ -458,7 +485,7 @@ const Chip: React.FC<{ t: number; x: number; text: string }> = ({ t, x, text }) 
 const Faedah: React.FC = () => (
   <Scene from={SCENES.faedah} to={SCENES.soalan}>
     <Pop t={48.5} style={{ position: "absolute", left: 90, top: 245, width: 900, display: "flex", alignItems: "center", justifyContent: "center", gap: 40 }}>
-      <GoldBar3D scale={0.88} rx={-8} ry={-26} spin={14} depth={28} weight="100g" />
+      <GoldBar3D scale={0.88} rx={-3} ry={-14} spin={14} depth={28} weight="100g" />
       <div style={{ fontFamily: fonts.sans, fontWeight: 800, fontSize: 128, letterSpacing: 2, color: P.ink }}>EMAS</div>
     </Pop>
     <Card t={50.35} x={90} y={595} w={900} h={190} seed="fd-1" rot={-0.5}>
@@ -486,7 +513,7 @@ const Soalan: React.FC = () => (
       <Txt size={48}>Suka berbelanja</Txt>
     </Card>
     <Card t={61.0} x={580} y={560} w={410} h={560} seed="sl-b" rot={0.6} column gap={26} color="#F7EFD3">
-      <GoldBar3D scale={0.8} rx={-8} ry={-26} spin={12} depth={26} />
+      <GoldBar3D scale={0.8} rx={-3} ry={-14} spin={12} depth={26} />
       <Txt size={48}>Suka kumpul simpanan</Txt>
     </Card>
     <Pop
