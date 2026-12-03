@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { fonts } from "../theme";
 import { P } from "./palette";
+import { GoldBar3D } from "./GoldBar3D";
 import { F, SCENES } from "./data";
 import {
   Bag,
@@ -12,7 +13,6 @@ import {
   Check,
   Cross,
   Envelope,
-  GoldBar,
   Loop,
   MoneyNote,
   Question,
@@ -345,35 +345,40 @@ const Tergoda: React.FC = () => (
 );
 
 // ================= 6. GRAM DEMI GRAM =================
-const BAR_POS: { x: number; y: number; t: number }[] = [
-  { x: 105, y: 760, t: 33.4 },
-  { x: 335, y: 760, t: 33.9 },
-  { x: 565, y: 760, t: 34.4 },
-  { x: 220, y: 640, t: 34.9 },
-  { x: 450, y: 640, t: 35.4 },
-  { x: 335, y: 520, t: 35.9 },
+const BAR_SCALE = 0.9; // jongkong landscape 290x170 -> ~261x153
+const BAR_POS: { cx: number; y: number; t: number; rz: number; ry: number; ph: number }[] = [
+  { cx: 205, y: 770, t: 33.4, rz: -4, ry: -8, ph: 0 },
+  { cx: 540, y: 770, t: 33.9, rz: 3, ry: 6, ph: 20 },
+  { cx: 875, y: 770, t: 34.4, rz: -2, ry: -6, ph: 40 },
+  { cx: 372, y: 635, t: 34.9, rz: 3, ry: 8, ph: 60 },
+  { cx: 708, y: 635, t: 35.4, rz: -3, ry: -8, ph: 80 },
+  { cx: 540, y: 500, t: 35.9, rz: 2, ry: 4, ph: 100 },
 ];
-const StackBar: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
-  <Pop t={t} style={{ position: "absolute", left: x, top: y }}>
-    <GoldBar width={210} />
-  </Pop>
-);
+const StackBar: React.FC<{ cx: number; y: number; t: number; rz: number; ry: number; ph: number }> = ({ cx, y, t, rz, ry, ph }) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [F(t), F(t) + 16], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.6)) });
+  return (
+    <div style={{ position: "absolute", left: cx - (290 * BAR_SCALE) / 2, top: y, opacity: Math.min(p * 2, 1), transform: `translateY(${(1 - p) * -90}px)` }}>
+      <GoldBar3D orient="landscape" scale={BAR_SCALE} rx={48} ry={ry} rz={rz} spin={5} phase={ph} depth={26} shadow />
+    </div>
+  );
+};
 
 const Gram: React.FC = () => (
   <Scene from={SCENES.gram} to={SCENES.langkah}>
     <Pop t={31.0} style={{ position: "absolute", left: 90, top: 270, width: 900, display: "flex", alignItems: "center", justifyContent: "center", gap: 28 }}>
-      <GoldBar width={150} />
+      <GoldBar3D scale={0.42} rx={-8} ry={-26} spin={10} depth={24} />
       <Txt size={60}>Mula simpan emas</Txt>
     </Pop>
     <Kick t={33.2} y={420} text="Gram demi gram" />
     {BAR_POS.map((b, i) => (
       <StackBar key={i} {...b} />
     ))}
-    <Card t={36.2} x={90} y={960} w={900} h={150} seed="gram-a" rot={-0.4}>
+    <Card t={36.2} x={90} y={985} w={900} h={150} seed="gram-a" rot={-0.4}>
       <Smile size={90} />
       <Txt size={46}>Lagi banyak kumpul, lagi seronok</Txt>
     </Card>
-    <Card t={38.3} x={90} y={1140} w={900} h={150} seed="gram-b" rot={0.4}>
+    <Card t={38.3} x={90} y={1165} w={900} h={150} seed="gram-b" rot={0.4}>
       <UpArrow size={90} />
       <Txt size={46}>Simpanan bertambah</Txt>
     </Card>
@@ -415,7 +420,7 @@ const Langkah: React.FC = () => {
       <Card t={46.2} x={90} y={985} w={900} h={250} seed="lk-2" rot={0.7}>
         <div style={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, color: P.number }}>2</div>
         <Txt style={{ flex: 1 }}>Tukarkan sebahagian kepada emas</Txt>
-        <GoldBar width={150} />
+        <GoldBar3D scale={0.62} rx={-8} ry={-28} spin={12} depth={26} />
       </Card>
     </Scene>
   );
@@ -452,19 +457,19 @@ const Chip: React.FC<{ t: number; x: number; text: string }> = ({ t, x, text }) 
 // ================= 8. FAEDAH EMAS =================
 const Faedah: React.FC = () => (
   <Scene from={SCENES.faedah} to={SCENES.soalan}>
-    <Pop t={48.5} style={{ position: "absolute", left: 90, top: 270, width: 900, display: "flex", alignItems: "center", justifyContent: "center", gap: 36 }}>
-      <GoldBar width={210} />
+    <Pop t={48.5} style={{ position: "absolute", left: 90, top: 245, width: 900, display: "flex", alignItems: "center", justifyContent: "center", gap: 40 }}>
+      <GoldBar3D scale={0.88} rx={-8} ry={-26} spin={14} depth={28} weight="100g" />
       <div style={{ fontFamily: fonts.sans, fontWeight: 800, fontSize: 128, letterSpacing: 2, color: P.ink }}>EMAS</div>
     </Pop>
-    <Card t={50.35} x={90} y={540} w={900} h={190} seed="fd-1" rot={-0.5}>
+    <Card t={50.35} x={90} y={595} w={900} h={190} seed="fd-1" rot={-0.5}>
       <Check size={90} />
       <Txt>Mempelbagaikan simpanan</Txt>
     </Card>
-    <Card t={53.0} x={90} y={780} w={900} h={190} seed="fd-2" rot={0.5}>
+    <Card t={53.0} x={90} y={835} w={900} h={190} seed="fd-2" rot={0.5}>
       <Check size={90} />
       <Txt>Lebih berdisiplin</Txt>
     </Card>
-    <Card t={54.4} x={90} y={1020} w={900} h={190} seed="fd-3" rot={-0.4}>
+    <Card t={54.4} x={90} y={1075} w={900} h={190} seed="fd-3" rot={-0.4}>
       <Check size={90} />
       <Txt>Tidak mudah boros</Txt>
     </Card>
@@ -481,7 +486,7 @@ const Soalan: React.FC = () => (
       <Txt size={48}>Suka berbelanja</Txt>
     </Card>
     <Card t={61.0} x={580} y={560} w={410} h={560} seed="sl-b" rot={0.6} column gap={26} color="#F7EFD3">
-      <GoldBar width={230} />
+      <GoldBar3D scale={0.8} rx={-8} ry={-26} spin={12} depth={26} />
       <Txt size={48}>Suka kumpul simpanan</Txt>
     </Card>
     <Pop
