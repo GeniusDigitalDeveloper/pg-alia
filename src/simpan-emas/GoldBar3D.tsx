@@ -1,87 +1,92 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { staticFile, useCurrentFrame } from "remotion";
 
 // Jongkong emas 3D (kuboid CSS 3D) berjenama Public Gold, ikut rupa jongkong sebenar:
 // muka berbingkai timbul, wordmark PUBLIC GOLD dengan "G" italic besar, berat, 999.9 FINE GOLD, petak Penang Assayer.
 // Nombor siri tidak dipaparkan (elak nombor palsu). Kilau bergerak + goyangan perlahan supaya terasa 3D.
 const GOLD_FACE =
   "linear-gradient(135deg,#8C6313 0%,#D9A93E 16%,#FFF1A8 30%,#E8B84B 44%,#B98A20 60%,#F7DC8E 78%,#C0902A 100%)";
-const PANEL =
-  "linear-gradient(135deg,#C79A2E 0%,#F2D27A 28%,#FFEFA6 42%,#E2B648 60%,#B88820 100%)";
-const ENGRAVE: React.CSSProperties = {
-  color: "#946A12",
-  textShadow: "0 1.2px 0 rgba(255,246,196,0.95), 0 -1px 0 rgba(84,52,0,0.55)",
+// Panel tenggelam gelap seperti jongkong sebenar; huruf timbul lebih cerah.
+const PANEL = "linear-gradient(135deg,#A9772F 0%,#C58E3F 38%,#B88236 66%,#9C6B27 100%)";
+const RAISED: React.CSSProperties = {
+  color: "#F4D68C",
+  textShadow: "0 1.6px 1px rgba(48,26,0,0.8), 0 -0.5px 0 rgba(255,238,178,0.55)",
 };
+
+// Wordmark Public Gold (huruf g skrip + PUBLIC/OLD) diambil terus dari foto jongkong ustaz sebagai topeng alfa.
+const LOGO_URL = staticFile("img/public-gold-logo.png");
+const maskStyle = (extra: React.CSSProperties): React.CSSProperties => ({
+  position: "absolute",
+  left: 18,
+  top: 15,
+  width: 133,
+  height: 84,
+  WebkitMaskImage: `url(${LOGO_URL})`,
+  WebkitMaskSize: "100% 100%",
+  WebkitMaskRepeat: "no-repeat",
+  ...extra,
+});
 
 const FaceArt: React.FC<{ weight?: string }> = ({ weight }) => (
   <div style={{ position: "absolute", inset: 0 }}>
-    {/* bingkai timbul */}
+    {/* bingkai nipis berbevel */}
     <div
       style={{
         position: "absolute",
         inset: 0,
-        borderRadius: 12,
+        borderRadius: 10,
         background: GOLD_FACE,
-        boxShadow: "inset 0 0 0 5px rgba(255,243,176,0.6), inset 0 0 0 8px rgba(108,72,4,0.55), inset 0 -10px 18px rgba(96,62,0,0.35)",
+        boxShadow: "inset 0 0 0 3px rgba(255,243,176,0.65), inset 0 0 0 5px rgba(108,72,4,0.5), inset 0 -8px 16px rgba(96,62,0,0.3)",
       }}
     />
     {/* panel tenggelam */}
     <div
       style={{
         position: "absolute",
-        left: 16,
-        right: 16,
-        top: 16,
-        bottom: 16,
-        borderRadius: 6,
+        left: 8,
+        right: 8,
+        top: 8,
+        bottom: 8,
+        borderRadius: 5,
         background: PANEL,
-        boxShadow: "inset 0 3px 6px rgba(92,60,0,0.55), inset 0 -2px 4px rgba(255,244,190,0.8)",
+        boxShadow: "inset 0 3px 6px rgba(60,34,0,0.6), inset 0 -2px 4px rgba(255,226,150,0.55)",
       }}
     />
-    {/* wordmark PUBLIC GOLD */}
-    <div style={{ position: "absolute", left: 30, top: 28, width: 120, height: 86 }}>
-      <div style={{ position: "absolute", left: 52, top: 4, fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 21, letterSpacing: 0.3, ...ENGRAVE }}>
-        PUBLIC
-      </div>
-      <div style={{ position: "absolute", left: -2, top: -2, fontFamily: '"Playfair Display", serif', fontWeight: 600, fontStyle: "italic", fontSize: 74, lineHeight: 1, ...ENGRAVE }}>
-        G
-      </div>
-      <div style={{ position: "absolute", left: 62, top: 36, fontFamily: '"Playfair Display", serif', fontWeight: 700, fontSize: 21, letterSpacing: 0.3, ...ENGRAVE }}>
-        OLD
-      </div>
-    </div>
+    {/* wordmark: bayang dahulu, kemudian huruf timbul cerah */}
+    <div style={maskStyle({ background: "rgba(44,24,0,0.8)", transform: "translate(1.4px, 1.8px)", filter: "blur(0.6px)" })} />
+    <div style={maskStyle({ background: "linear-gradient(160deg,#FFEFB5 0%,#F4D68C 55%,#E3B964 100%)" })} />
     {/* butiran */}
-    <div style={{ position: "absolute", left: 16, right: 16, top: 112, textAlign: "center", fontFamily: '"Poppins", sans-serif', fontWeight: 600, ...ENGRAVE }}>
-      {weight && <div style={{ fontSize: 21, lineHeight: 1.15 }}>{weight}</div>}
-      <div style={{ fontSize: 21, lineHeight: 1.15 }}>999.9</div>
-      <div style={{ fontSize: 18, lineHeight: 1.2, letterSpacing: 0.4 }}>FINE GOLD</div>
+    <div style={{ position: "absolute", left: 8, right: 8, top: weight ? 102 : 114, textAlign: "center", fontFamily: '"Poppins", sans-serif', fontWeight: 600, ...RAISED }}>
+      {weight && <div style={{ fontSize: 20, lineHeight: "24.5px" }}>{weight}</div>}
+      <div style={{ fontSize: 20, lineHeight: "24.5px" }}>999.9</div>
+      <div style={{ fontSize: 18, lineHeight: "24.5px", letterSpacing: 0.3 }}>FINE GOLD</div>
     </div>
     {/* petak Penang Assayer */}
     <div
       style={{
         position: "absolute",
-        left: 34,
-        right: 34,
-        top: 194,
-        height: 32,
-        border: "2px solid #946A12",
-        borderRadius: 3,
+        left: 46,
+        right: 46,
+        top: 181,
+        height: 33,
+        border: "1.8px solid #F4D68C",
+        borderRadius: 2,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: 6,
-        boxShadow: "0 1.2px 0 rgba(255,246,196,0.9)",
+        gap: 4,
+        boxShadow: "0 1.4px 1px rgba(48,26,0,0.75)",
       }}
     >
-      <div style={{ width: 16, height: 16, border: "2px solid #946A12", transform: "rotate(45deg)", borderRadius: 2 }} />
-      <div style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: 8.5, lineHeight: 1.1, letterSpacing: 0.4, color: "#946A12" }}>
+      <div style={{ width: 13, height: 13, border: "1.8px solid #F4D68C", transform: "rotate(45deg)", borderRadius: 2 }} />
+      <div style={{ fontFamily: '"Poppins", sans-serif', fontWeight: 700, fontSize: 6.6, lineHeight: 1.15, letterSpacing: 0.3, color: "#F4D68C" }}>
         PENANG
         <br />
         ASSAYER
       </div>
     </div>
-    {/* plat kosong (tempat nombor siri, sengaja dikosongkan) */}
-    <div style={{ position: "absolute", left: 18, right: 18, bottom: 14, height: 14, borderRadius: 3, background: "rgba(255,238,160,0.55)", boxShadow: "inset 0 1px 2px rgba(92,60,0,0.45)" }} />
+    {/* plat nombor siri (sengaja dikosongkan: tiada nombor palsu) */}
+    <div style={{ position: "absolute", left: 18, right: 16, top: 222, height: 26, borderRadius: 2, background: "rgba(244,214,140,0.72)", boxShadow: "inset 0 1px 2px rgba(92,60,0,0.5)" }} />
   </div>
 );
 
