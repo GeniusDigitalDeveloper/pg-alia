@@ -1,10 +1,25 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { Background } from "../components/Background";
-import { CaptionPill, Kicker } from "../components/Text";
+import { CaptionPill } from "../components/Text";
 import { useFontsReady } from "../fonts";
 import { AllScenes } from "./Scenes";
+import { DarkBackground } from "./DarkBackground";
+import { P } from "./palette";
+import { fonts } from "../theme";
 import { F, SFX, SUBS, TOTAL_FRAMES } from "./data";
+
+const GoldKicker: React.FC = () => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame, [4, 22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 90, top: 150, opacity: p }}>
+      <div style={{ fontFamily: fonts.sans, fontWeight: 600, fontSize: 25, letterSpacing: 5, color: P.gold, textTransform: "uppercase" }}>
+        Cara simpan emas
+      </div>
+      <div style={{ height: 3, marginTop: 8, background: P.gold, width: `${p * 100}%` }} />
+    </div>
+  );
+};
 
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
@@ -36,10 +51,8 @@ export const SimpanEmas: React.FC = () => {
   useFontsReady();
   return (
     <AbsoluteFill>
-      <Background />
-      <div style={{ position: "absolute", left: 90, top: 150 }}>
-        <Kicker text="Cara simpan emas" delay={4} />
-      </div>
+      <DarkBackground />
+      <GoldKicker />
       <AllScenes />
       <Captions />
 

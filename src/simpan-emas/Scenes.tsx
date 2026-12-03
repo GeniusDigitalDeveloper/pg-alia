@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
-import { TornPaper } from "../components/TornPaper";
-import { colors, fonts } from "../theme";
+import { fonts } from "../theme";
+import { P } from "./palette";
 import { F, SCENES } from "./data";
 import {
   Bag,
@@ -48,6 +48,22 @@ const Scene: React.FC<{ from: number; to?: number; first?: boolean; children: Re
   return <AbsoluteFill style={{ transform: `translateX(${(1 - inP) * 1080 - outP * 1080}px)` }}>{children}</AbsoluteFill>;
 };
 
+const TONES: Record<string, { bg: string; border: string }> = {
+  default: { bg: "linear-gradient(145deg,#1D2431,#121821)", border: "rgba(232,184,75,0.38)" },
+  "#FBE9E3": { bg: "linear-gradient(145deg,#2D1C1E,#1A1214)", border: "rgba(224,121,91,0.6)" },
+  "#E7F0E4": { bg: "linear-gradient(145deg,#17291F,#0F1A15)", border: "rgba(111,180,131,0.6)" },
+  "#F7EFD3": { bg: "linear-gradient(145deg,#2B2412,#19150B)", border: "rgba(232,184,75,0.65)" },
+  cta: { bg: "linear-gradient(145deg,#EC8A6B,#C96A53)", border: "rgba(255,255,255,0.3)" },
+};
+const cardSkin = (c: string): React.CSSProperties => {
+  const t = TONES[c] ?? TONES.default;
+  return {
+    background: t.bg,
+    border: `2px solid ${t.border}`,
+    boxShadow: "0 24px 50px rgba(0,0,0,0.55), 0 0 46px rgba(232,184,75,0.07), inset 0 1px 0 rgba(255,255,255,0.07)",
+  };
+};
+
 const Card: React.FC<{
   t: number;
   x: number;
@@ -60,11 +76,11 @@ const Card: React.FC<{
   column?: boolean;
   gap?: number;
   children?: React.ReactNode;
-}> = ({ t, x, y, w, h, seed, rot = 0, color = colors.paper, column, gap = 28, children }) => {
+}> = ({ t, x, y, w, h, seed, rot = 0, color = "default", column, gap = 28, children }) => {
   const r = useCue(t);
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, height: h, ...r }}>
-      <TornPaper width={w} height={h} color={color} seed={seed} jag={5} shadow style={{ transform: `rotate(${rot}deg)` }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h, borderRadius: 30, transform: `rotate(${rot}deg)`, ...cardSkin(color) }}>
         <div
           style={{
             position: "absolute",
@@ -80,14 +96,14 @@ const Card: React.FC<{
         >
           {children}
         </div>
-      </TornPaper>
+      </div>
     </div>
   );
 };
 
 const Txt: React.FC<{ size?: number; color?: string; children: React.ReactNode; style?: React.CSSProperties }> = ({
   size = 54,
-  color = colors.ink,
+  color = P.ink,
   children,
   style,
 }) => (
@@ -99,7 +115,7 @@ const Tag: React.FC<{ t: number; x: number; y: number; text: string; color?: str
   x,
   y,
   text,
-  color = colors.tape,
+  color = P.tape,
   rot = 3,
 }) => {
   const r = useCue(t, 16);
@@ -115,7 +131,7 @@ const Tag: React.FC<{ t: number; x: number; y: number; text: string; color?: str
         fontWeight: 600,
         fontSize: 28,
         letterSpacing: 3,
-        color: colors.ink,
+        color: P.dark,
         ...r,
         transform: `${r.transform} rotate(${rot}deg)`,
       }}
@@ -132,7 +148,7 @@ const Arrow: React.FC<{ t: number; x: number; y: number; dir?: "down" | "right" 
     <svg style={{ position: "absolute", left: x, top: y }} width={down ? 60 : 84} height={down ? 84 : 60} viewBox={down ? "0 0 60 84" : "0 0 84 60"}>
       <path
         d={down ? "M30 2 V70" : "M2 30 H70"}
-        stroke={colors.terracotta}
+        stroke={P.terracotta}
         strokeWidth="9"
         strokeLinecap="round"
         strokeDasharray="70"
@@ -142,7 +158,7 @@ const Arrow: React.FC<{ t: number; x: number; y: number; dir?: "down" | "right" 
       <path
         d={down ? "M10 52 L30 78 L50 52" : "M52 10 L78 30 L52 50"}
         fill="none"
-        stroke={colors.terracotta}
+        stroke={P.terracotta}
         strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -175,7 +191,7 @@ const HWord: React.FC<{ w: string; t: number; it?: boolean }> = ({ w, t, it }) =
         display: "inline-block",
         fontWeight: it ? 600 : 700,
         fontStyle: it ? "italic" : "normal",
-        color: it ? colors.greenText : colors.ink,
+        color: it ? P.gold : P.ink,
         ...r,
       }}
     >
@@ -198,7 +214,7 @@ const Kick: React.FC<{ t: number; y: number; text: string }> = ({ t, y, text }) 
         fontWeight: 600,
         fontSize: 40,
         letterSpacing: 5,
-        color: colors.kicker,
+        color: P.gold,
         textTransform: "uppercase",
         ...r,
       }}
@@ -256,7 +272,7 @@ const StrikeText: React.FC<{ t: number; children: React.ReactNode }> = ({ t, chi
   return (
     <div style={{ position: "relative", display: "inline-block" }}>
       <Txt size={52} style={{ whiteSpace: "nowrap" }}>{children}</Txt>
-      <div style={{ position: "absolute", left: 0, top: "52%", height: 8, width: `${p * 100}%`, background: colors.terracotta, borderRadius: 4 }} />
+      <div style={{ position: "absolute", left: 0, top: "52%", height: 8, width: `${p * 100}%`, background: P.terracotta, borderRadius: 4 }} />
     </div>
   );
 };
@@ -370,7 +386,7 @@ const Langkah: React.FC = () => {
   return (
     <Scene from={SCENES.langkah} to={SCENES.faedah}>
       <Card t={40.4} x={90} y={290} w={900} h={250} seed="lk-1" rot={-0.8}>
-        <div style={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, color: colors.number }}>1</div>
+        <div style={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, color: P.number }}>1</div>
         <Txt>Asingkan duit simpanan terlebih dahulu</Txt>
       </Card>
       <div
@@ -379,12 +395,12 @@ const Langkah: React.FC = () => {
           left: 700,
           top: 262,
           padding: "10px 26px",
-          background: colors.tape,
+          background: P.tape,
           fontFamily: fonts.sans,
           fontWeight: 600,
           fontSize: 28,
           letterSpacing: 3,
-          color: colors.ink,
+          color: P.dark,
           ...tag,
           transform: `${tag.transform} rotate(3deg)`,
         }}
@@ -397,7 +413,7 @@ const Langkah: React.FC = () => {
       <Chip t={45.47} x={570} text="Kemampuan" />
       <Arrow t={46.0} x={510} y={878} />
       <Card t={46.2} x={90} y={985} w={900} h={250} seed="lk-2" rot={0.7}>
-        <div style={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, color: colors.number }}>2</div>
+        <div style={{ fontFamily: fonts.serif, fontWeight: 600, fontSize: 150, lineHeight: 1, color: P.number }}>2</div>
         <Txt style={{ flex: 1 }}>Tukarkan sebahagian kepada emas</Txt>
         <GoldBar width={150} />
       </Card>
@@ -416,15 +432,15 @@ const Chip: React.FC<{ t: number; x: number; text: string }> = ({ t, x, text }) 
         width: 420,
         height: 110,
         borderRadius: 55,
-        background: colors.sage,
-        border: `5px solid ${colors.green}`,
+        background: "rgba(111,180,131,0.14)",
+        border: `5px solid ${P.green}`,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         fontFamily: fonts.sans,
         fontWeight: 700,
         fontSize: 52,
-        color: colors.ink,
+        color: P.ink,
         ...r,
       }}
     >
@@ -438,7 +454,7 @@ const Faedah: React.FC = () => (
   <Scene from={SCENES.faedah} to={SCENES.soalan}>
     <Pop t={48.5} style={{ position: "absolute", left: 90, top: 270, width: 900, display: "flex", alignItems: "center", justifyContent: "center", gap: 36 }}>
       <GoldBar width={210} />
-      <div style={{ fontFamily: fonts.sans, fontWeight: 800, fontSize: 128, letterSpacing: 2, color: colors.ink }}>EMAS</div>
+      <div style={{ fontFamily: fonts.sans, fontWeight: 800, fontSize: 128, letterSpacing: 2, color: P.ink }}>EMAS</div>
     </Pop>
     <Card t={50.35} x={90} y={540} w={900} h={190} seed="fd-1" rot={-0.5}>
       <Check size={90} />
@@ -477,8 +493,8 @@ const Soalan: React.FC = () => (
         width: 110,
         height: 110,
         borderRadius: 55,
-        background: colors.ink,
-        color: "#fff",
+        background: P.gold,
+        color: P.dark,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -508,7 +524,7 @@ const Cta: React.FC = () => (
         { w: "emas?", t: 63.95, it: true },
       ]}
     />
-    <Card t={64.75} x={190} y={760} w={700} h={280} seed="cta" rot={-1} color={colors.terracotta}>
+    <Card t={64.75} x={190} y={760} w={700} h={280} seed="cta" rot={-1} color="cta">
       <Pop t={64.75}>
         <Envelope size={150} />
       </Pop>
