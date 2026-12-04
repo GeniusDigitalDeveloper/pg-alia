@@ -202,10 +202,12 @@ dan post ke media sosial tetap ikut template "MCP".
 
 ## Karakter utama (KUNCI, jangan ubah tanpa arahan ustaz)
 
-Watak kartun 3D berniqab dari gambar ustaz: komponen `src/karakter/Karakter.tsx`, spesifikasi `docs/karakter/spesifikasi.md`,
-skill `.claude/skills/karakter-utama`, helaian rujukan komposisi `karakter-sheet`.
+**Versi semasa: v2** (foto ustaz tudung merah jambu + purdah + blazer coklat): komponen `src/karakter/KarakterBlazer.tsx`
+(`KarakterBlazer`), spesifikasi `docs/karakter/spesifikasi.md`, skill `.claude/skills/karakter-utama`,
+helaian rujukan komposisi `karakter-sheet-v2`. v1 (niqab penuh meroon/abaya, `Karakter.tsx`) disimpan sebagai arkib sahaja.
 
-- Niqab hitam menutup seluruh muka (tiada mata/mulut/ciri muka), tudung meroon, abaya hitam, kolar lengan khaki-zaitun.
-- Reka bentuk sama setiap video; sentiasa guna komponen `Karakter` (pose idle/wave/point/hold), jangan lukis semula.
-- Jangan ubah warna pakaian, bentuk niqab atau penampilan tanpa arahan ustaz.
+- **Mata dan dahi kelihatan**; hidung, pipi dan mulut sentiasa tertutup purdah hitam (panjang ke dada).
+- Tudung merah jambu dusty (`#C98FA0`), blazer coklat gelap (`#3B2F2C`), kulit cerah, mata coklat besar comel.
+- Reka bentuk sama setiap video; sentiasa guna komponen `KarakterBlazer` (pose idle/wave/point/hold), jangan lukis semula.
+- Jangan ubah warna pakaian, bentuk purdah atau penampilan tanpa arahan ustaz.
 - Watak ini untuk video pendidikan simpanan emas Public Gold (boleh pegang jongkong `GoldBar3D`).
