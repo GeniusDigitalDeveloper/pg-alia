@@ -11,6 +11,7 @@ import { SimpanEmas, SimpanEmasWindow } from "./simpan-emas/SimpanEmas";
 import { F, TOTAL_FRAMES } from "./simpan-emas/data";
 import { KarakterSheet } from "./karakter/KarakterSheet";
 import { KarakterSheetV2 } from "./karakter/KarakterSheetV2";
+import { BandingEmas } from "./cerita2d/BandingEmas";
 import { KarakterSheetJubah } from "./karakter/KarakterSheetJubah";
 
 // Setiap video dalam src/videos/index.ts didaftarkan sebagai satu komposisi (id = nama render).
@@ -55,6 +56,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="karakter-sheet" component={KarakterSheet} width={1920} height={1080} fps={30} durationInFrames={90} />
     <Composition id="karakter-sheet-v2" component={KarakterSheetV2} width={1920} height={1080} fps={30} durationInFrames={90} />
     <Composition id="karakter-sheet-jubah" component={KarakterSheetJubah} width={1920} height={1080} fps={30} durationInFrames={90} />
+    {/* Babak bandingan 2D rata: watak pink atas jongkong 50 g vs watak hijau + 50 keping (rujukan ustaz) */}
+    <Composition id="banding-emas" component={BandingEmas} width={VIDEO.width} height={VIDEO.height} fps={VIDEO.fps} durationInFrames={150} />
     {/* Gaya Cerita 2D bandingan (skill video-infografik-cerita-2d) */}
     {cerita2dVideos.map((v) => (
       <Composition
