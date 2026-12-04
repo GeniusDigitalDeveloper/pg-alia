@@ -1,33 +1,33 @@
-# Karakter utama: spesifikasi (KUNCI)
+# Karakter utama v2: spesifikasi (KUNCI)
 
 Watak utama video pendidikan dan perkongsian ilmu simpanan emas Public Gold. Kartun 3D comel (nisbah chibi),
-dibina daripada gambar rujukan ustaz (`rujukan-ustaz.jpg`). Kod: `src/karakter/Karakter.tsx`.
-Helaian rujukan: komposisi `karakter-sheet` (`npx remotion still src/index.ts karakter-sheet out/karakter-sheet.png --frame=0`).
+dibina daripada foto ustaz (`rujukan-ustaz-v2.jpg`). Kod: `src/karakter/KarakterBlazer.tsx`.
+Helaian rujukan: `npx remotion still src/index.ts karakter-sheet-v2 out/karakter-sheet-v2.png --frame=0`.
+
+v1 (niqab penuh meroon, abaya, `Karakter.tsx`, `rujukan-ustaz.jpg`) kekal sebagai arkib; digantikan v2 atas arahan ustaz.
 
 ## Peraturan tetap (jangan langgar tanpa arahan ustaz)
-1. Identiti dan siluet ikut gambar rujukan: niqab hitam penuh, tudung meroon panjang bersudut ke bawah, abaya hitam.
-2. **Tiada bahagian muka dipaparkan**: tiada mata, mulut, kening atau hidung. Niqab menutup seluruh muka. Ekspresi hanya melalui pose, goyangan kepala dan tangan.
-3. Tidak ubah warna pakaian, bentuk niqab atau penampilan tanpa arahan ustaz.
-4. Reka bentuk sama setiap video: guna komponen `Karakter` (jangan lukis semula atau jana versi baharu).
-5. Hanya tangan yang berkulit (dan kolar lengan khaki-zaitun di pergelangan).
+1. Identiti dan siluet ikut foto: tudung merah jambu dusty, purdah hitam, blazer coklat gelap bertepi lapel.
+2. **Mata dan dahi kelihatan** (mata coklat besar, kening, kelip berkala). Hidung, pipi dan mulut tertutup purdah; tiada mulut dilukis.
+3. Purdah bermula tepat di bawah mata dan memanjang ke dada.
+4. Tidak ubah warna pakaian, bentuk purdah atau penampilan tanpa arahan ustaz.
+5. Reka bentuk sama setiap video: guna komponen `KarakterBlazer` (jangan lukis semula).
+6. Hanya dahi, mata dan tangan yang berkulit.
 
-## Palet (nilai dalam `KARAKTER`)
+## Palet (nilai dalam `KARAKTER_V2`)
 | Bahagian | Warna |
 |---|---|
-| Tudung meroon | cerah `#B23A55`, tengah `#7E2238`, gelap `#4B1424`, dalam `#33101A` |
-| Abaya, lengan, niqab | `#34353F` (kilau) / `#16171D` (asas) / `#0A0A0E` (bayang) |
-| Kolar lengan | `#A08F66` / `#6B5E42` |
-| Tangan | `#F2C3A7` / `#D9967A` |
-
-## Nisbah
-Kanvas 600x900. Kepala besar (separuh tinggi), badan kecil, tudung membentuk kepala bulat dan jubah bersudut di dada,
-tangan comel bentuk mitten, kasut kecil. Gaya 3D: kecerunan, kilauan, bayang ambien, cahaya tepi sejuk di kanan.
+| Tudung | cerah `#E6B9C6`, tengah `#C98FA0`, gelap `#A56A7E`, dalam `#80485C` |
+| Purdah | `#34353F` (kilau) / `#16171D` (asas) / `#0A0A0E` (bayang) |
+| Blazer, skirt | `#5B4842` / `#3B2F2C` / `#2A201E` / `#1A1312` |
+| Kulit | `#F8D2BA` / `#E2A98E` |
+| Iris | `#4A2A1E` |
 
 ## Pose
-`idle` (berdiri), `wave` (lambai, tangan kanan), `point` (angkat tangan kiri), `hold` (pegang objek, contoh jongkong Public Gold 3D).
-Animasi ringan: bernafas dan goyang halus (matikan dengan `animate={false}`).
+`idle`, `wave` (tangan kanan), `point` (angkat tangan kiri), `hold` (pegang objek, contoh jongkong Public Gold 3D).
+Animasi ringan: bernafas, goyang halus, kelip mata (matikan dengan `animate={false}`).
 
 ## Cara guna
 ```tsx
-<Karakter height={720} pose="hold" hold={<GoldBar3D scale={0.5} rx={-3} ry={-12} spin={0} />} />
+<KarakterBlazer height={720} pose="hold" hold={<GoldBar3D scale={0.5} rx={-3} ry={-12} spin={0} />} />
 ```
