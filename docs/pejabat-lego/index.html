@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pejabat Lego Ustaz</title>
+<meta name="claude:search" content="Pelan lantai rumah satu tingkat gaya blok Lego dengan tujuh bilik jabatan dan 42 staf minifigura. Klik bilik, pilih staf, tulis tugas dan pautan, kemudian hantar kerja ke Claude Code atau minta jawapan segera; hasil kerja disimpan di meja setiap staf. Seperti papan pejabat maya atau pusat arahan pasukan AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: ceria, jelas, macam permainan bina tapi untuk kerja sebenar.
+   IDEA: tapak Lego hijau dengan rumah satu tingkat; setiap bilik ialah jabatan, setiap minifigura ialah staf.
+   PICTURE: pelan lantai rumah (bata putih, lantai jubin, meja berwarna) mengisi skrin pertama.
+   COLOUR and TYPE: kuning Lego di atas, hijau tapak dominan, warna jabatan sebagai aksen; Baloo 2 + Nunito.
+   LAYOUT: tajuk ringkas, rumah penuh lebar, panel bilik di bawah (staf kiri, meja kerja + hasil kanan). */
+:root{color-scheme:light dark;--bg:light-dark(#FFFBEF,#12151B);--ink:light-dark(#1D1A14,#F3EEE2);--mut:light-dark(#5E5747,#B4AC9C);--card:light-dark(#FFFFFF,#1C2029);--line:light-dark(#E6DCC2,#2E3441);--top:light-dark(#FFCF00,#C79A00);--plate:light-dark(#3E9A47,#1D5427);--wall:light-dark(#F1ECDF,#8C8474);--floor:light-dark(#F6E9C8,#3A3427);--tile:light-dark(rgba(120,90,30,.10),rgba(255,240,200,.07))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1E6FD9;outline-offset:2px}
+.top{background:var(--top);color:#1D1A14;padding-block:22px 26px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.top p{margin:6px 0 0;font-size:17px;max-width:60ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.75);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.pill i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#B9B1A0;margin-right:6px;font-style:normal}
+.pill.on i{background:#2E9B4E}.pill.off i{background:#D7263D}
+.plate{background-color:var(--plate);background-image:radial-gradient(circle,rgba(255,255,255,.16) 0 5px,rgba(0,0,0,.14) 6px 7px,transparent 8px);background-size:26px 26px;padding-block:clamp(22px,3.5vw,48px)}
+.house{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:var(--wall);border:12px solid var(--wall);border-radius:8px;box-shadow:0 14px 0 -4px rgba(0,0,0,.28),0 30px 40px -20px rgba(0,0,0,.5);position:relative}
+.house::before{content:"";position:absolute;inset:-12px -12px auto;height:12px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.7) 0 3px,rgba(0,0,0,.12) 4px,transparent 5px) 0 0/18px 12px;border-radius:8px 8px 0 0}
+.room{position:relative;display:flex;flex-direction:column;gap:8px;min-height:230px;padding:42px 10px 12px;border:0;border-radius:3px;text-align:left;cursor:pointer;background-color:var(--floor);background-image:linear-gradient(var(--tile) 1px,transparent 1px),linear-gradient(90deg,var(--tile) 1px,transparent 1px);background-size:28px 28px;transition:transform .2s,box-shadow .2s}
+.room:hover{transform:translateY(-2px)}
+.room[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--c)}
+.room .tag{position:absolute;top:9px;left:9px;right:9px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.room .tag b{background:var(--c);color:var(--t);border-radius:999px;padding:2px 11px;font:800 14px/1.5 "Baloo 2",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.room .tag small{font-size:12px;font-weight:800;color:var(--mut);white-space:nowrap}
+.rug{position:absolute;left:18%;right:18%;top:46%;height:34%;border-radius:50%;background:var(--c);opacity:.13}
+.seats{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px;margin-top:auto}
+.seat{display:flex;flex-direction:column;align-items:center}
+.seat svg{width:100%;max-width:44px;height:auto;display:block}
+.desk{width:92%;height:11px;margin-top:-4px;border-radius:3px;background:var(--c);box-shadow:0 3px 0 rgba(0,0,0,.25);position:relative}
+.desk::after{content:"";position:absolute;left:30%;width:40%;top:-6px;height:6px;border-radius:2px 2px 0 0;background:#3A3D45}
+.room[aria-pressed=true] .seat svg{animation:bob 1.6s ease-in-out infinite}
+.room[aria-pressed=true] .seat:nth-child(2n) svg{animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.room[aria-pressed=true] .seat svg{animation:none}.room{transition:none}}
+.lobby{background:linear-gradient(var(--floor),var(--floor));cursor:default;align-items:center;text-align:center;justify-content:center;padding-top:16px}
+.lobby::after{content:"";position:absolute;bottom:-22px;left:50%;width:70px;margin-left:-35px;height:12px;background:#8B5A2B;border-radius:2px}
+.lobby h3{font-size:22px}
+.lobby p{margin:2px 0 6px;font-size:13px;color:var(--mut)}
+.lobby .boss svg{width:64px;height:auto}
+.feed{list-style:none;margin:0;padding:0;font-size:13px;width:100%;text-align:left}
+.feed li{border-top:1px dashed var(--line);padding:4px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel{border-top:8px solid var(--c,#F08A00)}
+.ph{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.ph h2{font-size:clamp(30px,4vw,44px)}
+.ph h2 span{color:var(--c)}
+.ph p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.rstat{font-size:14px;text-align:right}
+.rstat a{color:inherit;font-weight:800}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:22px}
+.staff{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.st{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;align-items:center;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);text-align:left;cursor:pointer;min-height:44px}
+.st svg{width:40px;height:auto;grid-row:span 2}
+.st b{font-size:16px;line-height:1.2}
+.st code{font-size:12px;color:var(--mut);overflow-wrap:break-word;word-break:normal;hyphens:none}
+.st span{grid-column:1/-1;font-size:13px;line-height:1.35;color:var(--mut)}
+.st[aria-pressed=true]{border-color:var(--c);box-shadow:0 3px 0 var(--c)}
+.meja{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px}
+.meja h3{font-size:24px}
+.meja .who{margin:4px 0 14px;color:var(--mut);font-size:15px}
+label{display:block;font-weight:800;font-size:14px;margin:12px 0 5px}
+textarea,input[type=text]{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:120px;resize:vertical}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;font-weight:800;cursor:pointer}
+.btn.pri{background:var(--c);border-color:var(--c);color:var(--t);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn:disabled{opacity:.5;cursor:wait}
+.msg{min-height:22px;font-size:14px;font-weight:700;margin-top:8px}
+.out h4{font:800 18px "Baloo 2",sans-serif;margin:20px 0 8px}
+.job{border-top:2px dashed var(--line);padding:10px 0}
+.job .m{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);align-items:center}
+.job .m b{color:var(--ink)}
+.job pre{white-space:pre-wrap;font:15px/1.5 Nunito,sans-serif;margin:6px 0;max-height:340px;overflow:auto;background:var(--bg);border-radius:8px;padding:10px}
+.job .a{display:flex;flex-wrap:wrap;gap:10px;font-size:14px}
+.job .a button,.job .a a{background:none;border:0;padding:6px 0;font-weight:800;cursor:pointer;color:var(--ink);text-decoration:underline}
+.empty{color:var(--mut);font-size:15px;padding:10px 0}
+.how{background:var(--card);border-top:2px solid var(--line)}
+.how h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:16px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.cols h3{font-size:20px;margin-bottom:6px}
+.cols p,.cols li{font-size:15px;color:var(--mut)}
+.cols ul{padding-left:18px;margin:6px 0}
+.warn{margin-top:18px;padding:12px 14px;border-left:6px solid #D7263D;background:var(--bg);border-radius:6px;font-size:15px}
+@media(max-width:900px){.grid2,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.house{grid-template-columns:repeat(2,minmax(0,1fr))}.lobby{grid-column:span 2;order:-1;min-height:0}.room{min-height:200px}.rstat{text-align:left}}
+@media(max-width:380px){.room{padding-inline:6px}.room .tag small{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="m" viewBox="0 0 40 60">
+   <rect x="9" y="44" width="22" height="15" rx="2" style="fill:#2D2F36"/><rect x="19.3" y="46" width="1.4" height="13" style="fill:#1a1b20"/>
+   <path d="M9 25h22l4 20H5z" style="fill:var(--s)"/><path d="M14 25l6 8 6-8" style="fill:rgba(255,255,255,.25)"/>
+   <circle cx="5.5" cy="42" r="3.2" style="fill:#FFD23F"/><circle cx="34.5" cy="42" r="3.2" style="fill:#FFD23F"/>
+   <rect x="11" y="7" width="18" height="18" rx="5" style="fill:#FFD23F"/>
+   <circle cx="16.5" cy="15.5" r="1.7" style="fill:#1D1A14"/><circle cx="23.5" cy="15.5" r="1.7" style="fill:#1D1A14"/>
+   <path d="M16.5 20q3.5 2.6 7 0" style="fill:none;stroke:#1D1A14;stroke-width:1.3;stroke-linecap:round"/>
+   <path d="M10 11q0-9 10-9t10 9z" style="fill:var(--h)"/><rect x="21" y="9" width="13" height="3" rx="1.5" style="fill:var(--h)"/>
+  </symbol>
+  <symbol id="f" viewBox="0 0 40 60">
+   <rect x="9" y="44" width="22" height="15" rx="2" style="fill:#2D2F36"/><rect x="19.3" y="46" width="1.4" height="13" style="fill:#1a1b20"/>
+   <path d="M9 25h22l4 20H5z" style="fill:var(--s)"/>
+   <circle cx="5.5" cy="42" r="3.2" style="fill:#FFD23F"/><circle cx="34.5" cy="42" r="3.2" style="fill:#FFD23F"/>
+   <path d="M8 30Q7 3 20 3t12 27q-3 5-12 5T8 30z" style="fill:var(--h)"/>
+   <ellipse cx="20" cy="16" rx="7.6" ry="8.4" style="fill:#FFD23F"/>
+   <circle cx="17" cy="15.5" r="1.6" style="fill:#1D1A14"/><circle cx="23" cy="15.5" r="1.6" style="fill:#1D1A14"/>
+   <path d="M17.2 19.8q2.8 2.2 5.6 0" style="fill:none;stroke:#1D1A14;stroke-width:1.2;stroke-linecap:round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Pejabat Lego Ustaz</h1>
+   <p>42 staf, 7 bilik, satu rumah lapang. Klik bilik, pilih staf, beri tugas dan pautan, kemudian terima hasilnya di meja staf itu.</p>
+  </div>
+  <div class="pills" aria-live="polite">
+   <span class="pill" id="pCC"><i></i>Claude Code: menyemak…</span>
+   <span class="pill" id="pAI"><i></i>Jawapan segera: menyemak…</span>
+   <span class="pill" id="pDB"><i></i>Simpanan: menyemak…</span>
+  </div>
+ </div>
+</header>
+
+<section class="plate" aria-label="Pelan lantai pejabat">
+ <div class="house" id="house"></div>
+</section>
+
+<section class="band panel" id="panel" aria-live="polite"></section>
+
+<section class="band how">
+ <div class="wrap">
+  <h2>Cara hidupkan staf ustaz</h2>
+  <div class="cols">
+   <div>
+    <h3>Hantar ke Claude Code (kerja sebenar)</h3>
+    <p>Seluruh pejabat disambung kepada satu tugasan berjadual Claude Code bernama "Pejabat Lego Ustaz". Butang "Hantar ke Claude Code" memulakan sesi Claude Code baharu yang membaca CLAUDE.md, guna skill staf itu, dan buat kerja dalam repo ustaz: edit video (preview dulu), web, poster, draf post Metricool. Telefon ustaz terima notifikasi bila siap; tekan "Semak status" untuk pautan sesi.</p>
+   </div>
+   <div>
+    <h3>Jawapan segera (draf teks)</h3>
+    <p>Untuk kerja teks yang cepat: caption, skrip, SOP, semakan kontrak, idea iklan. Staf menulis terus di halaman ini dan hasil disimpan di mejanya. Tiada fail, render atau posting dibuat.</p>
+   </div>
+   <div>
+    <h3>Pautan, connector dan API key</h3>
+    <ul>
+     <li><b>Pautan</b> (Google Drive, YouTube, laman web, nama fail repo) letak dalam kotak pautan setiap tugas.</li>
+     <li><b>Connector</b> (Metricool, Google Drive, Canva, Supermetrics): sambung di claude.ai Tetapan → Connectors, kemudian tambah pada tugasan berjadual "Pejabat Lego Ustaz" di claude.ai/code.</li>
+     <li><b>API key</b> servis lain (contoh Higgsfield): simpan sebagai rahsia persekitaran Claude Code, bukan di halaman ini.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="warn">Jangan tampal API key, kata laluan atau token dalam kotak tugas atau pautan. Kotak itu disimpan sebagai teks biasa dan dihantar kepada staf.</p>
+ </div>
+</section>
+
+<script>
+{
+const SRV='claude-code-remote',TRIG='trig_01GdsSSKigWRk7PSSon7hYiL';
+const HAT=['#1E6FD9','#8E44C9','#D7263D','#2E9B4E','#3A3A3A','#E85D9A','#0FA3A3','#F08A00'];
+const D=[
+ {id:'dev',nama:'Bilik Pembangun',c:'#F08A00',t:'#1D1A14',moto:'Bina kod, web dan automasi dari rangka sampai uji.',sam:['GitHub (sudah ada)','Vercel','Supabase','Firebase'],s:[
+  ['amir','Amir','superpowers','Rancang projek dan tulis kod ikut ujian (TDD).','Tambah halaman "Tentang Kami" pada website pekayapahang dan deploy.',0],
+  ['hakim','Hakim','context7','Semak dokumentasi terkini library seperti Remotion dan Next.js.','Semak cara terkini Remotion untuk kapsyen dan kemas kini skill remotion-captions.',0],
+  ['faris','Faris','mcp-builder','Sambungkan Claude kepada tool atau API baharu.','Sediakan sambungan Higgsfield MCP untuk repo pg-alia dan tulis panduannya.',0],
+  ['danial','Danial','skill-creator','Bina skill Claude Code baharu ikut gaya kerja ustaz.','Buat skill baharu untuk format video "Tips Emas 30 saat".',0],
+  ['irfan','Irfan','webapp-testing','Uji website dalam browser dan cari bug.','Uji website pekayapahang pada saiz telefon dan laporkan bug berserta tangkapan skrin.',0],
+  ['zaki','Zaki','claude-mem','Simpan ingatan dan nota projek antara sesi.','Kemas kini CLAUDE.md pg-alia dengan peraturan baharu yang saya tulis di bawah.',0]]},
+ {id:'reka',nama:'Studio Reka',c:'#8E44C9',t:'#fff',moto:'Poster, thumbnail dan UI yang tak nampak macam templat.',sam:['Canva','Figma','Higgsfield (API key)'],s:[
+  ['aisyah','Aisyah','frontend-design','Reka halaman web React + Tailwind yang berani.','Reka semula landing page simpanan emas Public Gold ustaz.',1],
+  ['nurul','Nurul','web-artifacts','Halaman HTML siap kongsi (artifact).','Buat halaman katalog produk yang boleh dikongsi di WhatsApp.',1],
+  ['sofea','Sofea','canvas-design','Poster dan grafik PNG/PDF.','Buat poster 1080x1350 "Kelas Simpanan Emas" untuk Sabtu ini, guna karakter utama.',1],
+  ['hana','Hana','algorithmic-art','Seni generatif p5.js untuk latar video.','Jana latar corak Islamik bergerak 9:16 untuk video infografik.',1],
+  ['iman','Iman','ui-ux-pro-max','Sistem reka bentuk dan semakan UI/UX.','Semak UX website pekayapahang dan beri 10 pembaikan ikut keutamaan.',0],
+  ['balqis','Balqis','slack-gif','GIF animasi pendek dan thumbnail.','Buat 3 pilihan thumbnail YouTube untuk video emas terbaru.',1]]},
+ {id:'pemasaran',nama:'Bilik Pemasaran',c:'#D7263D',t:'#fff',moto:'SEO, salinan dan iklan yang menukar.',sam:['Supermetrics','Adspirer','Ahrefs','Similarweb'],s:[
+  ['rizal','Rizal','seo-audit','Diagnos SEO pada halaman.','Audit SEO website pekayapahang dan senaraikan 10 pembaikan.',0],
+  ['syafiq','Syafiq','programmatic-seo','Bina banyak halaman SEO daripada data.','Rancang 20 halaman "harga emas hari ini di [negeri]".',0],
+  ['haziq','Haziq','ai-seo','Supaya ustaz muncul dalam jawapan ChatGPT dan Gemini.','Semak bagaimana AI menjawab "cara simpan emas Public Gold" dan cadangkan kandungan.',0],
+  ['aiman','Aiman','cro','Naikkan kadar tukar halaman dan borang.','Semak borang pendaftaran akaun GAP dan cadang pembaikan.',0],
+  ['luqman','Luqman','ad-creative','Variasi iklan Facebook dan TikTok.','Tulis 10 variasi iklan TikTok untuk kelas simpanan emas.',0],
+  ['fikri','Fikri','marketing-psychology','Pencetus psikologi dalam tawaran.','Cadangkan 5 sudut psikologi untuk tawaran Disember.',0]]},
+ {id:'sosial',nama:'Bilik Sosial & Kandungan',c:'#1E6FD9',t:'#fff',moto:'Edit video, caption dan auto post ke semua platform.',sam:['Metricool','Zernio','Google Drive','Higgsfield (API key)'],s:[
+  ['alya','Alya','social','Post untuk setiap platform dan auto post Metricool.','Draf post video terbaru ke 5 platform pada masa terbaik, caption dan tajuk YouTube sekali.',1],
+  ['damia','Damia','copywriting','Caption dan salinan halaman.','Tulis 5 caption untuk video "Beza simpan tunai vs emas".',1],
+  ['qistina','Qistina','content-strategy','Kalendar dan peta topik kandungan.','Buat kalendar kandungan 30 hari untuk Januari.',1],
+  ['hafiz','Hafiz','video','Edit video Remotion, HyperFrames dan FFmpeg (preview dulu).','alia.pg: video 45 saat "Beza simpan tunai vs emas". Preview + storyboard dulu, jangan render.',0],
+  ['imran','Imran','pillar-content','Artikel tunjang dan kluster topik.','Tulis artikel tunjang "Panduan lengkap simpanan emas untuk pemula".',0],
+  ['nadia','Nadia','email-sequences','Siri email automatik.','Tulis siri 5 email untuk orang yang baru daftar akaun emas.',1]]},
+ {id:'kewangan',nama:'Bilik Kewangan',c:'#2E9B4E',t:'#fff',moto:'Kira nombor sebelum belanja.',sam:['Google Sheets','Supermetrics'],s:[
+  ['khairul','Khairul','dcf-model','Nilai aliran tunai terdiskaun.','Kira nilai semasa simpanan emas RM200 sebulan selama 10 tahun (label andaian).',0],
+  ['azman','Azman','3-statements','Model penyata untung rugi, aliran tunai, kunci kira-kira.','Bina model 3 penyata ringkas untuk bisnes kelas online ustaz.',0],
+  ['farah','Farah','lbo-model','Model pembiayaan dan pelaburan berleveraj.','Bandingkan beli emas tunai vs ansuran dalam spreadsheet.',1],
+  ['mira','Mira','comps-analysis','Bandingan dengan pesaing setara.','Bandingkan yuran dan premium 4 platform simpanan emas.',1],
+  ['shahrul','Shahrul','pricing','Pakej dan penetapan harga.','Cadangkan 3 pakej harga untuk kelas simpanan emas.',0],
+  ['liyana','Liyana','pitch-deck','Pitch deck untuk pelabur atau rakan niaga.','Buat deck 10 slaid tentang peluang agen emas.',1]]},
+ {id:'operasi',nama:'Bilik Operasi',c:'#8DBA1F',t:'#1D1A14',moto:'Jalankan bisnes macam mesin.',sam:['Google Docs','Google Drive','Slack','Notion'],s:[
+  ['hafizah','Hafizah','sop-builder','Tulis SOP yang kemas.','Tulis SOP edit dan post satu video dari rakaman sampai terbit.',1],
+  ['rashid','Rashid','incident-postmortem','Post-mortem tanpa salahkan sesiapa.','Post-mortem: video semalam gagal post ke TikTok.',0],
+  ['najwa','Najwa','business-case','ROI dan kes perniagaan.','Kes perniagaan: berbaloi tak langgan Higgsfield setahun?',1],
+  ['zul','Zul','launch-runbook','Pelan pelancaran dan tukar domain.','Pelan pelancaran website baharu pekayapahang minggu depan.',0],
+  ['ain','Ain','internal-comms','Laporan status dan FAQ.','Tulis laporan status mingguan semua projek video.',1],
+  ['ikhwan','Ikhwan','xlsx','Excel dengan formula hidup.','Buat penjejak kandungan mingguan dalam Excel.',0]]},
+ {id:'guaman',nama:'Bilik Guaman',c:'#6B6F7A',t:'#fff',moto:'Baca huruf kecil untuk ustaz.',sam:['Google Drive','Claude Docs','Supabase (SQL)'],s:[
+  ['salmah','Puan Salmah','contract-review','Semak kontrak klausa demi klausa.','Semak perjanjian kerjasama di pautan bawah.',1],
+  ['kamal','Encik Kamal','nda-triage','Saring NDA dengan cepat.','Saring NDA daripada vendor video di pautan bawah.',0],
+  ['zarina','Zarina','legal-risk','Tandakan pendedahan risiko undang-undang.','Semak risiko guna muzik dan klip orang lain dalam video.',1],
+  ['adlina','Adlina','compliance','Semakan pematuhan peraturan.','Semak caption iklan emas ikut garis panduan iklan Meta dan TikTok.',1],
+  ['fauzi','Fauzi','docx','Dokumen Word dengan jejak perubahan.','Sediakan templat surat persetujuan penampilan dalam video.',0],
+  ['rahim','Rahim','sql-queries','Tarik rekod dengan SQL (baca sahaja).','Kira jumlah pendaftaran bulan ini daripada pangkalan data Supabase.',0]]}
+];
+const ROW1=['dev','reka','pemasaran','sosial'],ROW2=['kewangan','LOBI','operasi','guaman'];
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const S={};let col=null,cloud=false,cur='dev',curS=null;const runs={};
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const fig=(f,s,h)=>`<svg viewBox="0 0 40 60" aria-hidden="true"><use href="#${f?'f':'m'}" style="--s:${s};--h:${h}"/></svg>`;
+const hat=(d,i)=>{const o=HAT.filter(x=>x!==d.c);return o[(i*3+D.indexOf(d))%o.length]};
+const tm=t=>new Date(t).toLocaleString('ms-MY',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const $=q=>document.querySelector(q);
+const pill=(id,on,txt)=>{const e=$(id);e.className='pill'+(on===true?' on':on===false?' off':'');e.innerHTML='<i></i>'+esc(txt)};
+const rec=id=>S[id]||(S[id]={tugas:'',pautan:'',log:[]});
+try{const L=JSON.parse(localStorage.getItem('pejabatLego')||'{}');Object.assign(S,L)}catch(e){}
+
+function roomHTML(d){
+ return `<button class="room" data-r="${d.id}" aria-pressed="${d.id===cur}" style="--c:${d.c};--t:${d.t}">
+  <span class="tag"><b>${esc(d.nama)}</b><small>6 staf</small></span><span class="rug"></span>
+  <span class="seats">${d.s.map((s,i)=>`<span class="seat" title="${esc(s[1])} · ${esc(s[2])}">${fig(s[5],d.c,hat(d,i))}<span class="desk"></span></span>`).join('')}</span></button>`}
+function lobbyHTML(){
+ const all=[];for(const d of D)for(const s of d.s)for(const j of (S[s[0]]?.log||[]))all.push({t:j.t,n:s[1],st:j.st});
+ all.sort((a,b)=>b.t-a.t);
+ return `<div class="room lobby" style="--c:#C79A00"><span class="boss">${fig(0,'#1D1A14','#C79A00')}</span><h3>Meja Ustaz</h3><p>Pintu masuk. Kerja terkini:</p>
+  <ul class="feed">${all.slice(0,3).map(a=>`<li><b>${esc(a.n)}</b>: ${esc(a.st)}</li>`).join('')||'<li>Belum ada tugas dihantar.</li>'}</ul></div>`}
+function drawHouse(){$('#house').innerHTML=[...ROW1,...ROW2].map(k=>k==='LOBI'?lobbyHTML():roomHTML(byId[k])).join('')}
+
+function drawPanel(){
+ const d=byId[cur];if(!curS||!d.s.find(s=>s[0]===curS))curS=d.s[0][0];
+ const p=$('#panel');p.style.setProperty('--c',d.c);p.style.setProperty('--t',d.t);
+ const s=d.s.find(x=>x[0]===curS),r=rec(curS),run=runs[TRIG];
+ p.innerHTML=`<div class="wrap">
+ <div class="ph"><div><h2><span>●</span> ${esc(d.nama)}</h2><p style="margin-top:2px">Bahagian dalam Pejabat Lego Ustaz</p><p>${esc(d.moto)}</p>
+  <div class="chips" aria-label="Sambungan disyorkan">${d.sam.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+  <div class="rstat"><div id="rs">${run?runHTML(run):'Status pejabat: belum disemak'}</div><button class="btn" id="cek" style="margin-top:6px">Semak status</button></div></div>
+ <div class="grid2">
+  <div class="staff" role="group" aria-label="Staf bilik ini">${d.s.map((x,i)=>`<button class="st" data-s="${x[0]}" aria-pressed="${x[0]===curS}">${fig(x[5],d.c,hat(d,i))}<b>${esc(x[1])}</b><code>${esc(x[2])}</code><span>${esc(x[3])}</span></button>`).join('')}</div>
+  <div class="meja">
+   <h3>Meja ${esc(s[1])}</h3><p class="who">${esc(s[3])}</p>
+   <form id="fm">
+    <label for="tg">Tugas khas untuk ${esc(s[1])}</label>
+    <textarea id="tg" placeholder="Contoh: ${esc(s[4])}"></textarea>
+    <label for="pt">Pautan atau bahan</label>
+    <input type="text" id="pt" placeholder="Google Drive, YouTube, laman web, atau nama fail dalam repo">
+    <p class="hint">Tugas dan pautan disimpan automatik di meja ini. Jangan letak API key.</p>
+    <div class="btns"><button class="btn pri" type="submit" id="bcc">Hantar ke Claude Code</button><button class="btn" type="button" id="bai">Jawapan segera</button><button class="btn" type="button" id="bcp">Salin arahan</button></div>
+    <div class="msg" id="msg" role="status"></div>
+   </form>
+   <div class="out"><h4>Hasil kerja ${esc(s[1])}</h4><div id="log"></div></div>
+  </div>
+ </div></div>`;
+ $('#tg').value=r.tugas;$('#pt').value=r.pautan;drawLog()}
+
+function runHTML(lr){
+ const st={SUCCEEDED:'Siap',FAILED:'Gagal',RUNNING:'Sedang bekerja',PENDING:'Menunggu'}[lr.status]||lr.status||'tiada';
+ const sid=/^session_[A-Za-z0-9]+$/.test(lr.session_id||'')?lr.session_id:'';
+ return `Kerja terakhir pejabat: <b>${esc(st)}</b>${lr.fired_at?' · '+esc(tm(lr.fired_at)):''}${sid?` · <a href="https://claude.ai/code/${sid}" target="_blank" rel="noopener">Buka sesi</a>`:''}`}
+
+function drawLog(){
+ const L=rec(curS).log,el=$('#log');if(!el)return;
+ el.innerHTML=L.length?L.map((j,i)=>`<div class="job" data-j="${i}"><div class="m"><b>${j.k==='cc'?'Claude Code':'Jawapan segera'}</b><span>${esc(tm(j.t))}</span><span class="stt">${esc(j.st)}</span></div>
+  ${j.k==='ai'?`<pre>${esc(j.txt)}</pre>`:`<pre>${esc(j.tugas||'')}</pre>`}
+  <div class="a">${j.k==='ai'?`<button data-cp="${i}">Salin hasil</button>`:''}${j.ses&&/^session_[A-Za-z0-9]+$/.test(j.ses)?`<a href="https://claude.ai/code/${j.ses}" target="_blank" rel="noopener">Buka sesi Claude Code</a>`:''}<button data-del="${i}">Buang</button></div></div>`).join('')
+ :`<p class="empty">Belum ada hasil. Tulis tugas di atas, kemudian tekan "Hantar ke Claude Code" untuk kerja sebenar atau "Jawapan segera" untuk draf teks.</p>`}
+
+const LS=()=>{try{localStorage.setItem('pejabatLego',JSON.stringify(S))}catch(e){}};
+const busy={},again={},tmr={};
+async function push(id){
+ LS();if(!col)return;if(busy[id]){again[id]=1;return}busy[id]=1;
+ try{const r=S[id];await col.doc(id).set({tugas:r.tugas,pautan:r.pautan,log:r.log.slice(0,8)})}catch(e){pill('#pDB',false,'Simpanan: gagal, disimpan di peranti')}
+ busy[id]=0;if(again[id]){again[id]=0;push(id)}}
+const save=(id,now)=>{clearTimeout(tmr[id]);tmr[id]=setTimeout(()=>push(id),now?0:700)};
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+
+function arahan(){const d=byId[cur],s=d.s.find(x=>x[0]===curS),r=rec(curS);
+ return `Staf: ${s[1]} (${d.nama}), kepakaran skill: ${s[2]} — ${s[3]}\nTugas daripada ustaz: ${r.tugas.trim()}\nPautan/bahan: ${r.pautan.trim()||'-'}\nNota: jika repo yang diperlukan tiada dalam sesi ini, tambah dengan add_repo (contoh GeniusDigitalDeveloper/pg-alia) dan clone dahulu.`}
+const pushLog=(j)=>{const r=rec(curS);r.log.unshift(j);r.log=r.log.slice(0,8);save(curS,1);drawLog();drawHouse()};
+const timeout=(ms,v)=>new Promise(r=>setTimeout(()=>r(v),ms));
+const ERR={server_not_connected:'Claude Code belum disambung untuk halaman ini. Guna "Salin arahan" dan tampal di Claude Code.',not_in_manifest:'Ustaz belum benarkan sambungan Claude Code untuk halaman ini.',needs_reauth:'Sambung semula Claude Code di claude.ai Tetapan → Connectors.',blocked_by_policy:'Fungsi ini tidak tersedia di paparan ini. Guna "Salin arahan".',approval_required:'Perlu kelulusan ustaz. Tekan Hantar sekali lagi dan pilih Allow.',held_export:'Sambungan tidak boleh digunakan pada paparan ini. Guna "Salin arahan".',server_unavailable:'Tak pasti sama ada sudah dihantar. Tekan "Semak status" dulu sebelum hantar semula.',upstream_error:'Tak pasti sama ada sudah dihantar. Tekan "Semak status" dulu sebelum hantar semula.'};
+
+async function hantar(){
+ const r=rec(curS);if(!r.tugas.trim()){msg('Tulis tugas dulu, ustaz.');$('#tg').focus();return}
+ const b=$('#bcc');b.disabled=true;msg('Menghantar…');
+ const mcp=await Promise.race([mcpP,timeout(9000,null)]);
+ if(!mcp){b.disabled=false;msg('Claude Code tidak dapat dihubungi dari paparan ini. Guna "Salin arahan".');return}
+ const d=byId[cur],j={t:Date.now(),k:'cc',st:'Menghantar…',tugas:r.tugas.trim()};
+ try{await mcp.callTool(SRV,'fire_trigger',{trigger_id:TRIG,text:arahan()});j.st='Dihantar, staf sedang bekerja';msg('Dihantar. Ustaz akan dapat notifikasi bila siap.');pushLog(j);setTimeout(()=>semak(j),12000)}
+ catch(e){msg(ERR[e&&e.code]||('Gagal: '+(e&&e.code||'ralat')));}
+ b.disabled=false}
+
+async function semak(j){
+ const d=byId[cur];const mcp=await Promise.race([mcpP,timeout(9000,null)]);
+ if(!mcp){const e=$('#rs');if(e)e.textContent='Status tidak dapat disemak dari paparan ini.';return}
+ try{const res=await mcp.callTool(SRV,'list_triggers',{limit:50},{cache:false});let p=res.payload;
+  if(typeof p==='string'){try{p=JSON.parse(p)}catch(x){}}
+  const arr=Array.isArray(p)?p:(p&&(p.triggers||p.data||p.items))||[];
+  for(const t of arr)if(t&&t.id&&t.last_run)runs[t.id]=t.last_run;
+  const lr=runs[TRIG];const e=$('#rs');if(e)e.innerHTML=lr?runHTML(lr):'Status pejabat: belum pernah bekerja';
+  if(lr&&lr.session_id){const L=rec(curS).log,target=j||L.find(x=>x.k==='cc');
+   if(target&&!target.ses&&(!lr.fired_at||Date.parse(lr.fired_at)>=target.t-60000)){target.ses=lr.session_id;if(lr.status==='SUCCEEDED')target.st='Siap';else if(lr.status==='FAILED')target.st='Gagal';save(curS,1);drawLog()}}
+ }catch(e){const el=$('#rs');if(el)el.textContent=ERR[e&&e.code]||'Status tidak dapat disemak sekarang.'}}
+
+async function segera(){
+ const r=rec(curS);if(!r.tugas.trim()){msg('Tulis tugas dulu, ustaz.');$('#tg').focus();return}
+ const sample=await Promise.race([sampleP,timeout(9000,null)]);
+ if(!sample){msg('Jawapan segera tidak tersedia di paparan ini.');return}
+ const d=byId[cur],s=d.s.find(x=>x[0]===curS),me=curS;
+ const j={t:Date.now(),k:'ai',st:'Sedang menulis…',txt:''};pushLog(j);const b=$('#bai');b.disabled=true;
+ const q=`Anda ${s[1]}, staf ${d.nama} dalam pejabat milik ustaz (pencipta kandungan simpanan emas Public Gold, akaun ustazizzul). Kepakaran anda: ${s[2]} — ${s[3]}\n\nTulis dalam Bahasa Melayu, panggil pengguna "ustaz". Beri hasil terus yang siap guna (draf penuh, bukan penerangan), tersusun dengan tajuk kecil dan senarai bila sesuai. Label andaian dengan jelas dan jangan reka fakta atau angka sebenar. Jika tugas perlukan fail, repo, render video atau posting sebenar, beri draf atau pelan dan cadangkan ustaz tekan "Hantar ke Claude Code".\n\nTugas daripada ustaz:\n${r.tugas.trim()}\n\nPautan/bahan (anda tidak boleh membukanya; guna sebagai konteks sahaja): ${r.pautan.trim()||'-'}`;
+ const live=()=>{if(curS!==me)return;const el=document.querySelector('.job[data-j="0"] pre');if(el)el.textContent=j.txt};
+ try{const res=await sample(q,{onText:({text})=>{j.txt=text;live()},cache:false});j.txt=res.text;j.st=res.truncated?'Siap (terpotong)':'Siap'}
+ catch(e){j.st=e&&e.code==='rate_limited'?'Terlalu banyak permintaan, cuba sebentar lagi':e&&e.code==='not_granted'?'Tiada kebenaran untuk jawapan segera':'Gagal';if(e&&e.text)j.txt=e.text}
+ S[me].log=S[me].log;save(me,1);if(curS===me)drawLog();drawHouse();b.disabled=false}
+
+function go(){const h=location.hash.slice(1);if(byId[h]&&h!==cur){cur=h;curS=null}drawHouse();drawPanel()}
+document.addEventListener('click',e=>{
+ const rm=e.target.closest('.room[data-r]');if(rm){if(location.hash.slice(1)===rm.dataset.r)go();else location.hash=rm.dataset.r;$('#panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ const st=e.target.closest('.st[data-s]');if(st){curS=st.dataset.s;drawPanel();return}
+ if(e.target.id==='bai'){segera();return}
+ if(e.target.id==='cek'){semak();return}
+ if(e.target.id==='bcp'){const r=rec(curS);if(!r.tugas.trim()){msg('Tulis tugas dulu, ustaz.');return}navigator.clipboard.writeText(arahan()).then(()=>msg('Arahan disalin. Tampal dalam Claude Code.'),()=>msg('Tak dapat salin di paparan ini.'));return}
+ const cp=e.target.dataset&&e.target.dataset.cp;if(cp!=null){const j=rec(curS).log[+cp];navigator.clipboard.writeText(j?j.txt:'').then(()=>{e.target.textContent='Disalin'},()=>{e.target.textContent='Tak dapat salin'});return}
+ const del=e.target.dataset&&e.target.dataset.del;if(del!=null){rec(curS).log.splice(+del,1);save(curS,1);drawLog();drawHouse()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='tg'||e.target.id==='pt'){const r=rec(curS);r[e.target.id==='tg'?'tugas':'pautan']=e.target.value;save(curS)}});
+document.addEventListener('submit',e=>{e.preventDefault();hantar()});
+addEventListener('hashchange',go);
+go();
+
+const sampleP=claude.use('sample').catch(()=>null),mcpP=claude.use('mcp').catch(()=>null);
+sampleP.then(s=>pill('#pAI',!!s,s?'Jawapan segera: sedia':'Jawapan segera: tiada'));
+mcpP.then(async m=>{if(!m){pill('#pCC',false,'Claude Code: tiada');return}
+ try{const l=await m.listTools(SRV);const sv=(l.servers||[]).find(x=>x.server===SRV);
+  if(!sv)pill('#pCC',false,'Claude Code: belum disambung');else if(sv.authStatus==='needs_reauth')pill('#pCC',false,'Claude Code: sambung semula');else pill('#pCC',true,'Claude Code: sedia')}
+ catch(e){pill('#pCC',null,'Claude Code: akan diminta')}});
+(async()=>{
+ const tm1=setTimeout(()=>pill('#pDB',null,'Simpanan: peranti ini'),10000);
+ try{const db=await claude.use('db'),u=await claude.use('user');if(!db||!u){clearTimeout(tm1);pill('#pDB',null,'Simpanan: peranti ini');return}
+  const id=await u.id();col=db.collection('data/users/'+id);const snap=await col.get();clearTimeout(tm1);
+  for(const d of snap.docs){const k=d.id||(d.ref&&d.ref.id);if(!k)continue;const v=d.data()||{};S[k]={tugas:v.tugas||'',pautan:v.pautan||'',log:Array.isArray(v.log)?v.log.map(x=>({...x})):[]}}
+  cloud=true;pill('#pDB',true,'Simpanan: awan');LS();go()
+ }catch(e){clearTimeout(tm1);col=null;pill('#pDB',null,'Simpanan: peranti ini')}})();
+}
+</script>
+</body>
+</html>
